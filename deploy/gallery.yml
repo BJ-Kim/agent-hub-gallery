@@ -1,0 +1,50 @@
+# 갤러리 목록을 날마다 다시 만든다. 공개한 갤러리 저장소에서 `.github/workflows/gallery.yml`로 돈다.
+#
+# GitHub에서 주제(agent-hub-mod · agent-hub-layout · agent-hub-theme)가 달린 저장소를 찾아
+# 목록(site/registry.json)을 다시 만들고, site/의 내용을 gh-pages 브랜치에 올린다.
+# GitHub Pages가 gh-pages를 사이트로 보여 준다.
+#
+# 이 파일은 tools/publish.sh가 올린다 (작업 파일을 올릴 권한이 있을 때만. README 참고).
+name: gallery
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gallery
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: out
+      - uses: astral-sh/setup-uv@v6
+      - name: 목록 만들기
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run tools/build_registry.py --packages-path packages --repo "$GITHUB_REPOSITORY" --branch "$GITHUB_REF_NAME" --topics
+      - name: 사이트 올리기
+        run: |
+          git -C out rm -r --quiet --ignore-unmatch .
+          cp -R site/. out/
+          : > out/.nojekyll
+          git -C out add --all
+          # 목록에는 만든 날짜가 들어 있어서 날마다 한 번은 올라간다 (사이트 아래의 날짜가 그것이다).
+          if git -C out diff --cached --quiet; then
+            echo "바뀐 것이 없습니다."
+            exit 0
+          fi
+          git -C out -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "목록 갱신 ($(date -u +%Y-%m-%d))"
+          git -C out push --quiet origin HEAD:gh-pages

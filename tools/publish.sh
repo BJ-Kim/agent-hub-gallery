@@ -10,7 +10,10 @@
 # 목록(registry.json)은 올리기 전에 여기서 다시 만든다. 꾸러미는 GitHub 주소를 가리키고,
 # 주제(agent-hub-mod · agent-hub-layout · agent-hub-theme)를 단 남의 저장소도 함께 싣는다.
 #
-# 필요한 것: git, gh(로그인된 상태), uv. 저장소는 미리 만들어 둔다 (README의 "공개하기").
+# 목록을 날마다 저절로 다시 만드는 작업(deploy/gallery.yml)도 함께 올린다. GitHub가 작업 파일에는
+# 권한(workflow)을 따로 요구하므로, 권한이 없으면 건너뛴다: gh auth refresh -h github.com -s workflow
+#
+# 필요한 것: git, gh(로그인된 상태), uv. 저장소는 미리 만들어 둔다 (README의 끝).
 set -eu
 
 repo=${1:?"쓰기: publish.sh <주인/저장소> [브랜치]"}
@@ -34,6 +37,20 @@ email="$(gh api user --jq .id)+$login@users.noreply.github.com"
 mkdir "$work/tree"
 (cd "$here" && git ls-files -co --exclude-standard -z . | tar --null -T - -cf -) | tar -C "$work/tree" -xf -
 
+# 작업 파일을 올릴 권한이 있는가.
+scopes=$(gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: *//p')
+case ", $scopes," in
+  *", workflow,"*)
+    workflow=yes
+    mkdir -p "$work/tree/.github/workflows"
+    cp "$work/tree/deploy/gallery.yml" "$work/tree/.github/workflows/gallery.yml"
+    ;;
+  *)
+    workflow=no
+    echo "작업 파일은 건너뜁니다 (권한 없음). 날마다 저절로 갱신하려면: gh auth refresh -h github.com -s workflow" >&2
+    ;;
+esac
+
 # 2. 목록을 다시 만든다.
 uv run "$work/tree/tools/build_registry.py" \
   --packages "$work/tree/packages" --packages-path packages \
@@ -45,6 +62,8 @@ push() { # push <브랜치> <폴더>
   out="$work/git-$1"
   if git clone --quiet --depth 1 --branch "$1" "$url" "$out" 2>/dev/null; then
     git -C "$out" rm -r --quiet --ignore-unmatch .
+    # 권한이 없으면 이미 올라가 있는 작업 파일은 그대로 둔다 (지우는 것도 권한이 필요하다).
+    [ "$workflow" = yes ] || git -C "$out" checkout --quiet HEAD -- .github 2>/dev/null || true
   else
     git init --quiet --initial-branch "$1" "$out"
     git -C "$out" remote add origin "$url"
