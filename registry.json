@@ -1,0 +1,84 @@
+{
+  "updated": "2026-12-15",
+  "entries": [
+    {
+      "id": "agent-hub/git-status",
+      "kind": "mod",
+      "name": "git-status",
+      "title": "Git 상태",
+      "author": "agent-hub",
+      "description": "고른 프로젝트의 Git 브랜치와 바뀐 파일 수를 상태 표시줄 오른쪽에 보여 준다. 누르면 변경 내용이 열린다.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/git-status",
+      "stars": 0,
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/git-status/preview.svg",
+      "uses": [
+        "exec"
+      ],
+      "contents": [
+        "mods/git-status"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/git-status/RECIPE.md"
+    },
+    {
+      "id": "agent-hub/harbor",
+      "kind": "theme",
+      "name": "harbor",
+      "title": "항구",
+      "author": "agent-hub",
+      "description": "푸른빛이 도는 차분한 어두운 테마다. 앱과 터미널의 색을 함께 바꾼다.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/harbor",
+      "stars": 0,
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/harbor/preview.svg",
+      "contents": [
+        "themes/harbor.json"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/harbor/RECIPE.md"
+    },
+    {
+      "id": "agent-hub/notes",
+      "kind": "mod",
+      "name": "notes",
+      "title": "프로젝트 메모",
+      "author": "agent-hub",
+      "description": "오른쪽에 메모 칸을 둔다. 고른 프로젝트마다 따로 적히고, 쓰는 대로 저장된다.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/notes",
+      "stars": 0,
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/notes/preview.svg",
+      "contents": [
+        "mods/notes"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/notes/RECIPE.md"
+    },
+    {
+      "id": "agent-hub/pomodoro",
+      "kind": "mod",
+      "name": "pomodoro",
+      "title": "뽀모도로",
+      "author": "agent-hub",
+      "description": "상태 표시줄 오른쪽에 25분 타이머를 둔다. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/pomodoro",
+      "stars": 0,
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/pomodoro/preview.svg",
+      "contents": [
+        "mods/pomodoro"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/pomodoro/RECIPE.md"
+    },
+    {
+      "id": "agent-hub/workbench",
+      "kind": "layout",
+      "name": "workbench",
+      "title": "작업대",
+      "author": "agent-hub",
+      "description": "오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두는 레이아웃이다. 여러 프로젝트를 한꺼번에 돌릴 때 누가 일하고 있는지 한눈에 보인다.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/workbench",
+      "stars": 0,
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/workbench/preview.svg",
+      "contents": [
+        "mods/agents-board",
+        "layouts/workbench.json"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/workbench/RECIPE.md"
+    }
+  ]
+}
