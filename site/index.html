@@ -457,6 +457,10 @@
         margin-top: 4px;
       }
 
+      .share {
+        scroll-margin-top: 20px;
+      }
+
       .share h3 {
         margin: 20px 0 8px;
         font-size: 15px;
@@ -556,6 +560,8 @@
     </header>
 
     <main class="wrap">
+      <!-- 찾기 줄은 목록을 보는 동안에만 위에 붙는다. -->
+      <div class="list">
       <div class="bar">
         <div class="bar-row">
           <div class="tabs" role="tablist" aria-label="종류" id="tabs"></div>
@@ -565,10 +571,11 @@
       <ul class="grid" id="grid" aria-live="polite">
         <li class="empty">불러오는 중…</li>
       </ul>
+      </div>
 
       <section class="share" id="make" aria-labelledby="make-title">
         <h2 id="make-title">직접 만들기</h2>
-        <p>코드를 몰라도 됩니다. 원하는 것을 말로 설명하면 에이전트가 만들고, 켜 둔 앱에 바로 나타납니다. 앞부분(<code>…AGENTS.md 읽고</code>)은 그대로 두고 뒷부분만 원하는 대로 바꾸세요.</p>
+        <p>코드를 몰라도 됩니다. 원하는 것을 말로 설명하면 에이전트가 만들고, 켜 둔 앱에 바로 나타납니다. 앞부분 <code>…AGENTS.md 읽고</code>는 그대로 두고 뒷부분만 원하는 대로 바꾸세요.</p>
 
         <h3>mod — 화면에 새 기능 붙이기</h3>
         <div class="prompt">
