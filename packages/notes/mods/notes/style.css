@@ -1,0 +1,18 @@
+.sheet {
+  height: 100%;
+}
+
+.area {
+  flex: 1 1 auto;
+  min-height: 120px;
+  resize: none;
+  font-size: 13px;
+}
+
+.small {
+  font-size: 11.5px;
+}
+
+.badge {
+  max-width: 150px;
+}

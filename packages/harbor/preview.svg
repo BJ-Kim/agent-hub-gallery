@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <rect width="640" height="360" fill="#1b2632"/>
+  <rect x="0" y="0" width="640" height="40" fill="#16202a"/>
+  <rect x="0" y="40" width="150" height="320" fill="#121b24"/>
+  <rect x="10" y="56" width="130" height="26" rx="7" fill="#1f3a48"/>
+  <text x="22" y="74" font-size="12.5" font-weight="650" fill="#8fd3e8">demo</text>
+  <g fill="#2a3a4a"><rect x="22" y="100" width="84" height="9" rx="4.5"/><rect x="22" y="124" width="98" height="9" rx="4.5"/></g>
+  <text x="176" y="80" font-size="19" font-weight="700" fill="#e1e9f0">demo</text>
+  <g fill="#2a3a4a"><rect x="176" y="104" width="330" height="9" rx="4.5"/><rect x="176" y="126" width="270" height="9" rx="4.5"/></g>
+  <rect x="520" y="62" width="92" height="26" rx="7" fill="#3f9bb8"/>
+  <text x="541" y="80" font-size="12.5" font-weight="600" fill="#071218">셸 열기</text>
+  <rect x="150" y="196" width="490" height="164" fill="#0f1820"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12.5">
+    <text x="166" y="224" fill="#6fcf97">~/demo</text><text x="222" y="224" fill="#d6e0e8">$ git status</text>
+    <text x="166" y="246" fill="#6aa9e0">On branch</text><text x="244" y="246" fill="#e8b65c">main</text>
+    <text x="166" y="268" fill="#f0796b">modified:</text><text x="244" y="268" fill="#d6e0e8">src/app.rs</text>
+    <text x="166" y="290" fill="#c59ad8">2 files changed</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system, 'Segoe UI', sans-serif">
+  <rect width="640" height="360" fill="#1b1b1a"/>
+  <rect x="0" y="0" width="640" height="40" fill="#222220"/>
+  <rect x="0" y="40" width="150" height="286" fill="#1e1e1c"/>
+  <g fill="#34342f"><rect x="16" y="60" width="110" height="10" rx="5"/><rect x="16" y="84" width="84" height="10" rx="5"/></g>
+  <g fill="#2c2c29"><rect x="180" y="66" width="220" height="16" rx="8"/><rect x="180" y="104" width="420" height="10" rx="5"/><rect x="180" y="128" width="360" height="10" rx="5"/></g>
+  <rect x="0" y="326" width="640" height="34" fill="#222220"/>
+  <rect x="0" y="326" width="640" height="1" fill="#3a3a36"/>
+  <rect x="440" y="332" width="186" height="22" rx="6" fill="#33332f"/>
+  <text x="452" y="348" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#dedbd5">feature/login</text>
+  <text x="590" y="348" font-size="13" font-weight="600" fill="#e3ab45">±3</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "title": "뽀모도로",
+  "description": "상태 표시줄의 25분 타이머. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.",
+  "version": "1.0.0",
+  "author": "agent-hub",
+  "place": "status",
+  "side": "right",
+  "order": 10,
+  "palette": [{ "title": "뽀모도로 시작 / 멈춤", "command": "pomodoro.toggle", "words": "pomodoro timer 타이머" }]
+}

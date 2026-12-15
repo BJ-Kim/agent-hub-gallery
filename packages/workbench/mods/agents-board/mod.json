@@ -1,0 +1,7 @@
+{
+  "title": "에이전트 현황",
+  "description": "모든 프로젝트의 에이전트와 지금 상태를 한 줄씩 보여 준다. 누르면 그 에이전트가 열린다.",
+  "version": "1.0.0",
+  "author": "agent-hub",
+  "place": "none"
+}

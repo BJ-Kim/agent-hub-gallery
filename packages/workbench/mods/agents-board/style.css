@@ -1,0 +1,70 @@
+.board {
+  height: 100%;
+  gap: 0;
+}
+
+.head {
+  flex: none;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.group {
+  padding: 8px 8px 6px;
+}
+
+.group + .group {
+  border-top: 1px solid var(--line);
+}
+
+.project,
+.agent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  font-size: 12.5px;
+  cursor: default;
+}
+
+.project {
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.is-selected .project {
+  color: var(--accent-text);
+}
+
+.project:hover,
+.agent:hover {
+  background: var(--hover);
+}
+
+.lamp {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.lamp.is-busy {
+  background: var(--accent);
+}
+
+.lamp.is-terminal {
+  background: var(--ok);
+}
+
+.small {
+  flex: none;
+  font-size: 11.5px;
+}

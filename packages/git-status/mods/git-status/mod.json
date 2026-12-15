@@ -1,0 +1,10 @@
+{
+  "title": "Git 상태",
+  "description": "고른 프로젝트의 브랜치와 바뀐 파일 수를 상태 표시줄에 보여 준다.",
+  "version": "1.0.0",
+  "author": "agent-hub",
+  "place": "status",
+  "side": "right",
+  "order": 0,
+  "uses": ["exec"]
+}

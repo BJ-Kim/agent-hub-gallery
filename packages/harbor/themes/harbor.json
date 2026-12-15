@@ -1,0 +1,51 @@
+{
+  "title": "항구",
+  "author": "agent-hub",
+  "light": false,
+  "colors": {
+    "bg": "#16202a",
+    "panel": "#1b2632",
+    "sidebar": "#121b24",
+    "sunken": "#141e28",
+    "hover": "rgba(180, 214, 240, 0.07)",
+    "press": "rgba(180, 214, 240, 0.12)",
+    "line": "rgba(180, 214, 240, 0.11)",
+    "line-strong": "rgba(180, 214, 240, 0.2)",
+    "text": "#e1e9f0",
+    "text-2": "#a3b3c2",
+    "text-3": "#748696",
+    "accent": "#3f9bb8",
+    "accent-hover": "#4dabc8",
+    "accent-ink": "#071218",
+    "accent-text": "#8fd3e8",
+    "accent-soft": "rgba(88, 180, 210, 0.16)",
+    "accent-ring": "rgba(100, 190, 220, 0.45)",
+    "ok": "#6fcf97",
+    "ok-soft": "rgba(111, 207, 151, 0.14)",
+    "warn": "#e8b65c",
+    "warn-soft": "rgba(232, 182, 92, 0.14)",
+    "warn-line": "rgba(232, 182, 92, 0.3)",
+    "danger": "#f0796b",
+    "danger-hover": "#d86255",
+    "danger-soft": "rgba(240, 121, 107, 0.13)",
+    "danger-line": "rgba(240, 121, 107, 0.3)",
+    "btn-bg": "#243241",
+    "btn-hover": "#2c3c4d",
+    "btn-press": "#202d3a",
+    "input-bg": "#121b24",
+    "tip-bg": "#33455a",
+    "tip-text": "#eef4f8",
+    "scrim": "rgba(4, 9, 14, 0.56)",
+    "scrim-light": "rgba(4, 9, 14, 0.34)"
+  },
+  "terminal": {
+    "background": "#0f1820",
+    "foreground": "#d6e0e8",
+    "cursor": "#8fd3e8",
+    "selection": "rgba(100, 190, 220, 0.28)",
+    "ansi": [
+      "#243241", "#f0796b", "#6fcf97", "#e8b65c", "#6aa9e0", "#c59ad8", "#5cc4d8", "#c3cfd9",
+      "#5f7385", "#ff9a8e", "#93e2b3", "#f3cf85", "#92c4f0", "#dcb6ea", "#8adcec", "#f0f5f9"
+    ]
+  }
+}

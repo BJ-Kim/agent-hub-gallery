@@ -1,0 +1,42 @@
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: default;
+}
+
+.timer:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.timer b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.is-work .lamp {
+  background: var(--danger);
+}
+
+.is-work b {
+  color: var(--text);
+}
+
+.is-rest .lamp {
+  background: var(--ok);
+}

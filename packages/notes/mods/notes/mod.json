@@ -1,0 +1,8 @@
+{
+  "title": "메모",
+  "description": "고른 프로젝트마다 메모를 적어 두는 오른쪽 칸.",
+  "version": "1.0.0",
+  "author": "agent-hub",
+  "place": "right",
+  "size": 300
+}

@@ -1,0 +1,34 @@
+{
+  "title": "작업대",
+  "description": "오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두고, 가운데에 상세와 터미널을 둔다.",
+  "author": "agent-hub",
+  "root": {
+    "id": "root",
+    "type": "column",
+    "children": [
+      { "id": "topbar", "type": "block", "content": { "core": "topbar" } },
+      { "id": "banners", "type": "block", "content": { "core": "banners" } },
+      {
+        "id": "work",
+        "type": "row",
+        "dock": true,
+        "size": { "weight": 1 },
+        "children": [
+          { "id": "projects", "type": "block", "size": { "px": 220 }, "min": 160, "max": 420, "content": { "core": "projects" } },
+          {
+            "id": "center",
+            "type": "column",
+            "size": { "weight": 1 },
+            "children": [
+              { "id": "detail", "type": "block", "size": { "weight": 1 }, "content": { "core": "detail" } },
+              { "id": "terminal", "type": "block", "content": { "core": "terminal" } }
+            ]
+          },
+          { "id": "inspector", "type": "block", "content": { "core": "inspector" } },
+          { "id": "board", "type": "block", "size": { "px": 280 }, "min": 200, "max": 520, "content": { "mod": "agents-board" } }
+        ]
+      },
+      { "id": "status", "type": "block", "content": { "core": "status" } }
+    ]
+  }
+}

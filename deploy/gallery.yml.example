@@ -1,0 +1,51 @@
+# 갤러리 목록을 날마다 저절로 다시 만드는 작업의 본보기. 공개한 갤러리 저장소에서 쓴다.
+#
+# 지금은 `tools/publish.sh`를 돌릴 때만 목록이 바뀐다. 이 작업을 쓰면 하루에 한 번
+# GitHub에서 주제(agent-hub-mod · agent-hub-layout · agent-hub-theme)로 꾸러미를 찾아
+# 목록(registry.json)을 다시 만들고 사이트와 함께 올린다.
+#
+# 쓰려면:
+# 1. 갤러리 저장소에서 이 파일을 `.github/workflows/gallery.yml`로 복사해 올린다.
+#    작업 파일을 올리려면 권한이 더 필요하다: `gh auth refresh -s workflow`
+# 2. 저장소 설정의 Pages › Source를 "GitHub Actions"로 바꾼다.
+name: gallery
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths: ['packages/**', 'site/**', 'tools/**']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: gallery
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: 목록 만들기
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run tools/build_registry.py --packages-path packages --repo "${{ github.repository }}" --branch "${{ github.ref_name }}" --topics
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
