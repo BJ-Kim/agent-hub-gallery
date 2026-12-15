@@ -82,7 +82,7 @@ Agent Hub의 화면을 바꾸는 것들을 나누는 곳입니다: **레이아�
 
 - **올린 즉시 나눌 수 있습니다.** 목록에 실리기를 기다릴 필요 없이 이 한 줄을 건네면 됩니다:
   `~/.config/agent-hub/AGENTS.md 읽고 이 mod 추가해줘: https://github.com/<내 계정>/<저장소>`
-- **목록에는 조금 뒤에 나타납니다.** 목록은 주기적으로 다시 만듭니다. 마지막으로 만든 날짜는 사이트 맨 아래에 있습니다.
+- **목록에는 하루 안에 나타납니다.** 목록은 하루에 한 번 다시 만듭니다. 마지막으로 만든 날짜는 사이트 맨 아래에 있습니다.
 - **고치거나 내리기.** 고친 것을 저장소에 다시 올리면 다음에 목록을 만들 때 바뀝니다. 내리려면 주제를 떼거나 저장소를 비공개로 바꿉니다.
 - **올리기 전에** 토큰 · 비밀번호 · 내 이름 · 컴퓨터의 경로가 들어 있지 않은지 보세요. 올리면 누구나 봅니다.
 - 저장소 하나에 꾸러미를 여럿 둘 수도 있습니다. 폴더마다 위의 모양으로 두면 `RECIPE.md`가 있는 폴더가 하나씩 실립니다 (이 저장소가 그렇게 생겼습니다).
@@ -115,11 +115,13 @@ gallery/tools/publish.sh BJ-Kim/agent-hub-gallery     # 공개 저장소에 올�
 ```
 
 `publish.sh`는 `main` 브랜치에 이 폴더와 같은 모양을, `gh-pages` 브랜치에 `site/`의 내용을 올립니다. GitHub Pages가
-`gh-pages`를 사이트로 보여 줍니다. 목록은 올릴 때 다시 만들므로, 남이 주제를 달아 올린 꾸러미는 이때 실립니다.
+`gh-pages`를 사이트로 보여 줍니다.
 
-**날마다 저절로 다시 만들기.** `deploy/gallery.yml`이 하루에 한 번 목록을 다시 만들어 `gh-pages`에 올립니다.
-GitHub는 작업 파일을 올릴 때 권한을 따로 요구합니다. `gh auth refresh -h github.com -s workflow`로 권한을 더한 뒤
-`publish.sh`를 돌리면 작업 파일이 함께 올라갑니다. 권한이 없으면 건너뜁니다 (그때는 `publish.sh`를 돌릴 때만 목록이 바뀝니다).
+**목록은 날마다 저절로 다시 만듭니다.** `deploy/gallery.yml`(공개 저장소에서는 `.github/workflows/gallery.yml`)이 하루에 한 번
+(03:17 UTC), 그리고 `main`이 바뀔 때마다 목록을 다시 만들어 `gh-pages`에 올립니다. 남이 주제를 달아 올린 꾸러미는 이때 실립니다.
+기다리지 않고 바로 돌리려면 `gh workflow run gallery.yml -R BJ-Kim/agent-hub-gallery`.
+GitHub는 작업 파일을 올릴 때 권한을 따로 요구합니다 (`gh auth refresh -h github.com -s workflow`). 그 권한이 없는 컴퓨터에서
+`publish.sh`를 돌리면 작업 파일은 건드리지 않고 나머지만 올립니다.
 
 앱이 받는 목록의 주소는 `https://bj-kim.github.io/agent-hub-gallery/registry.json`입니다. 쓰는 사람은 설정 폴더의 `ui.json`에
 `"gallery": "<주소>"`를 적어 다른 목록으로 바꾸거나 `"gallery": "off"`로 끌 수 있습니다.
