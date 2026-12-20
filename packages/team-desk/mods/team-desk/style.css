@@ -1,0 +1,17 @@
+.desk { height:100%; overflow:auto; padding:16px; color:var(--text); }
+.desk h3 { font-size:17px; margin:4px 0 14px; overflow-wrap:anywhere; }
+.member, .open { display:flex; align-items:center; gap:10px; }
+.member { border-top:1px solid var(--line); padding:9px 0; }
+.open { min-width:0; flex:1; background:none; border:none; font:inherit; color:inherit; text-align:left; cursor:pointer; border-radius:8px; padding:4px; }
+.open:hover { background:var(--hover); }
+.open img { width:54px; }
+.who { display:grid; min-width:0; gap:3px; }
+.who > * { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.who strong { font-size:14px; }
+.who small { color:var(--text-2); font-size:12px; }
+.who .working { color:var(--ok); }
+.who .attention { color:var(--warn); }
+.member input { width:18px; height:18px; accent-color:var(--accent); }
+.share-team { border-top:1px solid var(--line); padding-top:12px; }
+.share-team p { margin:0 0 10px; font-size:13px; line-height:1.5; }
+.share-team textarea { width:100%; background:var(--sunken); border:1px solid var(--line); color:var(--text); padding:8px; margin-bottom:10px; border-radius:6px; font:12px/1.4 monospace; resize:vertical; user-select:text; }

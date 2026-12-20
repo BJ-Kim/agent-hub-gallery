@@ -161,6 +161,27 @@
       "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/pomodoro/RECIPE.md"
     },
     {
+      "id": "agent-hub/team-desk",
+      "kind": "mod",
+      "name": "team-desk",
+      "title": "Team Desk",
+      "author": "agent-hub",
+      "description": "A right-side panel for the selected project. Open a teammate or select two roles to create a reusable, read-only starter configuration.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/team-desk",
+      "stars": 0,
+      "titles": {
+        "ko": "팀 데스크"
+      },
+      "descriptions": {
+        "ko": "선택한 프로젝트의 팀원과 상태를 확인하고 팀원을 열거나, 이름과 프로젝트 정보 없이 두 명의 역할과 엔진을 링크로 나눕니다."
+      },
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/team-desk/preview.png",
+      "contents": [
+        "mods/team-desk"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/team-desk/RECIPE.md"
+    },
+    {
       "id": "agent-hub/workbench",
       "kind": "layout",
       "name": "workbench",
