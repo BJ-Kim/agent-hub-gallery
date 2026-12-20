@@ -1,0 +1,44 @@
+{
+  "title": "Office",
+  "titles": { "ko": "사무실", "ja": "オフィス", "zh": "办公室", "es": "Oficina", "fr": "Bureau", "de": "Büro" },
+  "description": "Your agents work as pixel-art coworkers in a little office above the terminal.",
+  "descriptions": {
+    "ko": "터미널 위 작은 사무실에서 에이전트들이 픽셀 그림 직원으로 일한다.",
+    "ja": "ターミナルの上の小さなオフィスで、エージェントがピクセルアートの社員として働きます。",
+    "zh": "在终端上方的小办公室里，你的代理化身像素风同事工作。",
+    "es": "Tus agentes trabajan como compañeros en pixel art en una pequeña oficina sobre la terminal.",
+    "fr": "Vos agents travaillent comme des collègues en pixel art dans un petit bureau au-dessus du terminal.",
+    "de": "Deine Agenten arbeiten als Pixel-Art-Kollegen in einem kleinen Büro über dem Terminal."
+  },
+  "author": "agent-hub (ported from DustyPolk/herdr-office)",
+  "preview": "layouts/office/preview.png",
+  "keys": { "ctrl-shift-i": { "run": "layout.toggle", "args": { "id": "office" } } },
+  "root": {
+    "id": "root",
+    "type": "column",
+    "children": [
+      { "id": "topbar", "type": "block", "content": { "core": "topbar" } },
+      { "id": "banners", "type": "block", "content": { "core": "banners" } },
+      {
+        "id": "work",
+        "type": "row",
+        "size": { "weight": 1 },
+        "children": [
+          { "id": "projects", "type": "block", "size": { "px": 248 }, "min": 180, "max": 520, "content": { "core": "projects" } },
+          {
+            "id": "middle",
+            "type": "column",
+            "size": { "weight": 1 },
+            "min": 320,
+            "children": [
+              { "id": "office", "type": "block", "size": { "px": 250 }, "min": 170, "max": 520, "content": { "mod": "office" } },
+              { "id": "terminal", "type": "block", "size": { "weight": 1 }, "content": { "core": "terminal" } }
+            ]
+          },
+          { "id": "inspector", "type": "block", "content": { "core": "inspector" } }
+        ]
+      },
+      { "id": "status", "type": "block", "content": { "core": "status" } }
+    ]
+  }
+}

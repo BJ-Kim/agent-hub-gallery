@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Agent Hub 갤러리</title>
-    <meta name="description" content="Agent Hub의 화면을 바꾸는 레이아웃 · mod · 테마. 한 줄을 복사해 에이전트에게 말하면 들어옵니다." />
+    <title>Agent Hub Gallery</title>
+    <meta name="description" content="Layouts, mods and themes that change how Agent Hub looks. Copy one line, give it to your agent, and it gets added." />
     <style>
       :root {
         color-scheme: light dark;
@@ -114,6 +114,43 @@
         opacity: 0.45;
       }
 
+      .top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin: 0 0 14px;
+      }
+
+      .top-row .eyebrow {
+        margin: 0;
+      }
+
+      .lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-3);
+        font-size: 13px;
+      }
+
+      .lang select {
+        height: 30px;
+        padding: 0 8px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+      }
+
+      .lang select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
       h1 {
         margin: 0;
         font-size: clamp(30px, 5vw, 44px);
@@ -123,6 +160,14 @@
         text-wrap: balance;
       }
 
+      .product-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+        font-weight: 650;
+      }
+      .product-links a { color: var(--accent-text); text-underline-offset: 4px; }
       .lede {
         max-width: 640px;
         margin: 14px 0 0;
@@ -548,15 +593,33 @@
   </head>
   <body>
     <header class="top wrap">
-      <p class="eyebrow"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Agent Hub 갤러리</p>
-      <h1>화면을 내 입맛대로.</h1>
-      <p class="lede">다른 사람이 만든 레이아웃 · mod · 테마입니다. 마음에 드는 것의 한 줄을 복사해 에이전트에게 말하면, 에이전트가 읽어 보고 넣어 줍니다.</p>
+      <div class="top-row">
+        <p class="eyebrow"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-i18n="eyebrow">Agent Hub Gallery</span></p>
+        <label class="lang">
+          <span class="lang-label" data-i18n="langLabel">Language</span>
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </label>
+      </div>
+      <nav class="product-links">
+        <a id="product" href="https://bj-kim.github.io/agent-hub-releases/" data-i18n="product">Try Agent Hub →</a>
+        <a href="https://github.com/BJ-Kim/agent-hub-releases/releases/latest/download/Agent-Hub_aarch64.dmg" data-i18n="download">Download for Apple Silicon ↓</a>
+      </nav>
+      <h1 data-i18n="h1">Make the screen yours.</h1>
+      <p class="lede" data-i18n="lede">Layouts, mods and themes made by other people. Copy the line for one you like and give it to your agent; it reads the code and adds it for you.</p>
       <ol class="how">
-        <li><b>고른다</b>아래에서 마음에 드는 것을 찾습니다.</li>
-        <li><b>복사한다</b>카드의 한 줄을 복사합니다.</li>
-        <li><b>말한다</b>Claude Code, Codex 같은 에이전트에게 붙여 넣습니다. 앱은 켜 둔 채로.</li>
+        <li data-i18n-html="how1"><b>Pick</b>Find something you like below.</li>
+        <li data-i18n-html="how2"><b>Copy</b>Copy the line on its card.</li>
+        <li data-i18n-html="how3"><b>Paste</b>Paste it to an agent like Claude Code or Codex. Keep the app running.</li>
       </ol>
-      <p class="jump">마음에 드는 것이 없으면 <a href="#make">직접 만들고</a>, 만든 것은 <a href="#share">여기에 올릴</a> 수 있습니다.</p>
+      <p class="jump" data-i18n-html="jump">Nothing you like? <a href="#make">Make your own</a>, then <a href="#share">share it here</a>.</p>
     </header>
 
     <main class="wrap">
@@ -564,85 +627,623 @@
       <div class="list">
       <div class="bar">
         <div class="bar-row">
-          <div class="tabs" role="tablist" aria-label="종류" id="tabs"></div>
-          <input class="search" id="search" type="search" placeholder="이름, 만든 사람, 설명으로 찾기" aria-label="갤러리에서 찾기" autocomplete="off" />
+          <div class="tabs" role="tablist" aria-label="Kinds" data-i18n-aria="kinds" id="tabs"></div>
+          <input class="search" id="search" type="search" placeholder="Search by name, author or description" data-i18n-placeholder="search" aria-label="Search the gallery" data-i18n-aria="searchAria" autocomplete="off" />
         </div>
       </div>
       <ul class="grid" id="grid" aria-live="polite">
-        <li class="empty">불러오는 중…</li>
+        <li class="empty" data-i18n="loading">Loading…</li>
       </ul>
       </div>
 
       <section class="share" id="make" aria-labelledby="make-title">
-        <h2 id="make-title">직접 만들기</h2>
-        <p>코드를 몰라도 됩니다. 원하는 것을 말로 설명하면 에이전트가 만들고, 켜 둔 앱에 바로 나타납니다. 앞부분 <code>…AGENTS.md 읽고</code>는 그대로 두고 뒷부분만 원하는 대로 바꾸세요.</p>
+        <h2 id="make-title" data-i18n="makeTitle">Make your own</h2>
+        <p data-i18n-html="makeIntro">No coding needed. Describe what you want and your agent builds it; it shows up in the running app right away. Keep the first part, <code>Read …AGENTS.md</code>, and change the rest to whatever you like.</p>
 
-        <h3>mod — 화면에 새 기능 붙이기</h3>
+        <h3 data-i18n="makeMod">mod — add a new feature to the screen</h3>
         <div class="prompt">
-          <code id="make-mod">~/.config/agent-hub/AGENTS.md 읽고 오른쪽에 오늘 한 일을 적는 메모 mod를 만들어줘</code>
-          <button class="copy" type="button" data-copy="make-mod">복사</button>
+          <code id="make-mod" data-i18n="promptMakeMod">Read ~/.config/agent-hub/AGENTS.md and make a notes mod on the right where I can write down what I did today</code>
+          <button class="copy" type="button" data-copy="make-mod" data-i18n="copy">Copy</button>
         </div>
 
-        <h3>레이아웃 — 칸 배치 바꾸기</h3>
+        <h3 data-i18n="makeLayout">Layout — rearrange the panes</h3>
         <div class="prompt">
-          <code id="make-layout">~/.config/agent-hub/AGENTS.md 읽고 터미널을 크게, 프로젝트 목록은 좁게 보는 레이아웃을 만들어서 적용해줘</code>
-          <button class="copy" type="button" data-copy="make-layout">복사</button>
+          <code id="make-layout" data-i18n="promptMakeLayout">Read ~/.config/agent-hub/AGENTS.md and make and apply a layout with a big terminal and a narrow project list</code>
+          <button class="copy" type="button" data-copy="make-layout" data-i18n="copy">Copy</button>
         </div>
 
-        <h3>테마 — 색 바꾸기</h3>
+        <h3 data-i18n="makeTheme">Theme — change the colors</h3>
         <div class="prompt">
-          <code id="make-theme">~/.config/agent-hub/AGENTS.md 읽고 지금 쓰는 터미널 색에 맞춘 테마를 만들어서 적용해줘</code>
-          <button class="copy" type="button" data-copy="make-theme">복사</button>
+          <code id="make-theme" data-i18n="promptMakeTheme">Read ~/.config/agent-hub/AGENTS.md and make and apply a theme that matches my current terminal colors</code>
+          <button class="copy" type="button" data-copy="make-theme" data-i18n="copy">Copy</button>
         </div>
 
         <ul>
-          <li><b>mod가 할 수 있는 것.</b> 화면의 왼쪽 · 오른쪽 · 위 · 아래 칸이나 아래 상태 표시줄, 또는 따로 뜨는 창에 섭니다. 프로젝트와 에이전트의 상태를 읽고, 값을 저장하고, 알림을 띄우고, 명령 팔레트에 명령과 단축키를 더할 수 있습니다.</li>
-          <li><b>고치기.</b> 마음에 안 들면 그대로 말하면 됩니다: "글자를 더 크게", "왼쪽으로 옮겨줘", "지워줘". 파일이 바뀌면 앱이 바로 다시 띄웁니다. 앱을 껐다 켤 필요가 없습니다.</li>
-          <li><b>만든 것이 있는 곳.</b> 설정 폴더(<code>~/.config/agent-hub/</code>)에 파일로 있습니다. 앱의 <b>꾸미기</b> 창에서 켜고 끄고, 자리를 옮기고, 지울 수 있습니다. 꾸미기 창에는 내 컴퓨터에 맞는 한 줄이 적혀 있으니 거기서 복사해도 됩니다.</li>
-          <li><b>조심할 것.</b> mod가 프로그램을 실행하거나, 인터넷에 접속하거나, 폴더 밖 파일을 건드리려면 그렇게 적어 두어야 하고 적지 않은 것은 앱이 막습니다. 토큰이나 비밀번호를 mod 코드에 적어 달라고 하지 마세요.</li>
+          <li data-i18n-html="tipMods"><b>What a mod can do.</b> It sits in the left, right, top or bottom pane, in the status bar at the bottom, or in its own floating window. It can read the state of projects and agents, save values, show notifications, and add commands and shortcuts to the command palette.</li>
+          <li data-i18n-html="tipFix"><b>Changing it.</b> If you don't like something, just say so: "make the text bigger", "move it to the left", "remove it". When the files change, the app reloads it right away. No need to restart the app.</li>
+          <li data-i18n-html="tipWhere"><b>Where it lives.</b> As files in the settings folder (<code>~/.config/agent-hub/</code>). In the app's <b>Customize</b> window you can turn things on and off, move them, and remove them. The Customize window also shows the line that fits your computer, so you can copy it from there.</li>
+          <li data-i18n-html="tipCare"><b>Be careful.</b> A mod must declare it if it runs programs, connects to the internet, or touches files outside its folder; the app blocks anything it did not declare. Don't ask for tokens or passwords to be written into mod code.</li>
         </ul>
       </section>
 
       <section class="share" id="share" aria-labelledby="share-title">
-        <h2 id="share-title">내가 만든 것 갤러리에 올리기</h2>
-        <p>신청하는 곳도, 기다릴 심사도 없습니다. 공개 GitHub 저장소에 올리고 주제(topic)를 달면 이 목록이 찾아서 싣습니다. 에이전트에게 맡기는 것이 가장 쉽습니다. 나눌 수 있는 모양으로 꾸리고, 올려도 되는지 물어본 뒤 올려 줍니다.</p>
+        <h2 id="share-title" data-i18n="shareTitle">Share what you made in the gallery</h2>
+        <p data-i18n="shareIntro">No sign-up and no review queue. Push it to a public GitHub repository, add a topic, and this list finds it. The easiest way is to let your agent do it: it packages your work so it can be shared, asks whether it's OK to publish, then publishes it.</p>
         <div class="prompt">
-          <code id="share-prompt">~/.config/agent-hub/AGENTS.md 읽고 내 notes mod를 갤러리에 올려줘</code>
-          <button class="copy" type="button" data-copy="share-prompt">복사</button>
+          <code id="share-prompt" data-i18n="promptShare">Read ~/.config/agent-hub/AGENTS.md and publish my notes mod to the gallery</code>
+          <button class="copy" type="button" data-copy="share-prompt" data-i18n="copy">Copy</button>
         </div>
-        <p>손으로 하려면 이렇게 합니다.</p>
+        <p data-i18n="byHand">To do it by hand:</p>
         <ol>
-          <li>폴더를 하나 만들고 설정 폴더와 같은 모양으로 넣습니다: <code>mods/&lt;이름&gt;/</code>, <code>layouts/&lt;이름&gt;.json</code>, <code>themes/&lt;이름&gt;.json</code></li>
-          <li>그 옆에 <code>RECIPE.md</code>(무엇인지, 어떻게 보이고 움직이는지, 조심할 것)와 <code>preview.png</code>(화면 그림, 16:9)를 둡니다.</li>
-          <li>GitHub에 <b>공개(Public)</b> 저장소로 올립니다.</li>
-          <li>저장소 첫 화면 오른쪽 "About" 옆의 톱니바퀴를 눌러 Topics에 <code>agent-hub-mod</code> · <code>agent-hub-layout</code> · <code>agent-hub-theme</code> 가운데 맞는 것을 적습니다. <b>주제가 없으면 목록이 찾지 못합니다.</b></li>
+          <li data-i18n-html="step1">Make a folder laid out like the settings folder: <code>mods/&lt;name&gt;/</code>, <code>layouts/&lt;name&gt;.json</code>, <code>themes/&lt;name&gt;.json</code></li>
+          <li data-i18n-html="step2">Next to them, add <code>RECIPE.md</code> (what it is, how it looks and behaves, what to watch out for) and <code>preview.png</code> (a screenshot, 16:9).</li>
+          <li data-i18n-html="step3">Push it to GitHub as a <b>public</b> repository.</li>
+          <li data-i18n-html="step4">On the repository page, click the gear next to "About" on the right and add the matching topic under Topics: <code>agent-hub-mod</code>, <code>agent-hub-layout</code> or <code>agent-hub-theme</code>. <b>Without a topic, the list can't find it.</b></li>
         </ol>
         <ul>
-          <li><b>올린 즉시 나눌 수 있습니다.</b> 목록에 실리기를 기다릴 필요 없이 이 한 줄을 건네면 됩니다: <code>~/.config/agent-hub/AGENTS.md 읽고 이 mod 추가해줘: https://github.com/&lt;내 계정&gt;/&lt;저장소&gt;</code></li>
-          <li><b>목록에는 하루 안에 나타납니다.</b> 이 목록은 하루에 한 번 다시 만듭니다. 마지막으로 만든 날짜는 이 쪽 맨 아래에 있습니다.</li>
-          <li><b>고치거나 내리기.</b> 고친 것을 저장소에 다시 올리면 다음에 목록을 만들 때 바뀝니다. 내리려면 주제를 떼거나 저장소를 비공개로 바꿉니다.</li>
-          <li><b>올리기 전에.</b> 토큰 · 비밀번호 · 내 이름 · 컴퓨터의 경로가 들어 있지 않은지 보세요. 올리면 누구나 봅니다. 에이전트에게 맡기면 확인하고 물어봅니다.</li>
+          <li data-i18n-html="note1"><b>Share it right away.</b> No need to wait for the list; just hand over this line: <code>Read ~/.config/agent-hub/AGENTS.md and add this mod: https://github.com/&lt;your-account&gt;/&lt;repo&gt;</code></li>
+          <li data-i18n-html="note2"><b>It appears in the list within a day.</b> The list is rebuilt once a day. The date of the last build is at the bottom of this page.</li>
+          <li data-i18n-html="note3"><b>Updating or removing.</b> Push your changes to the repository and they show up the next time the list is built. To remove it, take off the topic or make the repository private.</li>
+          <li data-i18n-html="note4"><b>Before you publish.</b> Check that there are no tokens, passwords, your name, or paths from your computer. Once published, anyone can see it. If you let your agent do it, it checks and asks you.</li>
         </ul>
       </section>
     </main>
 
     <footer class="foot wrap">
-      <p><strong>mod는 믿는 코드입니다.</strong> 앱 안에서 그대로 실행되고, 적어 둔 경우 프로그램을 실행하거나 인터넷에 접속할 수 있습니다. 이 목록은 아무도 검토하지 않습니다. 넣기 전에 에이전트가 코드를 읽고 무엇을 하는지 알려 주니, 그 말을 듣고 정하세요.</p>
+      <p data-i18n-html="foot"><strong>A mod is code you trust.</strong> It runs as-is inside the app and, if it declares so, can run programs or connect to the internet. Nobody reviews this list. Before adding anything, your agent reads the code and tells you what it does; decide after hearing that.</p>
       <p id="updated"></p>
     </footer>
 
     <script>
       'use strict';
+      // 번역. 값에 든 <b> · <code> · <a> 같은 표시는 이 파일이 쓴 것뿐이다 (목록의 글은 늘 textContent로 넣는다).
+      const LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de'];
+      const I18N = {
+        en: {
+          title: 'Agent Hub Gallery',
+          metaDesc: 'Layouts, mods and themes that change how Agent Hub looks. Copy one line, give it to your agent, and it gets added.',
+          product: 'Try Agent Hub →', download: 'Download for Apple Silicon ↓',
+          included: 'Included in Agent Hub', community: 'Community · unreviewed',
+          eyebrow: 'Agent Hub Gallery',
+          langLabel: 'Language',
+          h1: 'Make the screen yours.',
+          lede: 'Layouts, mods and themes made by other people. Copy the line for one you like and give it to your agent; it reads the code and adds it for you.',
+          how1: '<b>Pick</b>Find something you like below.',
+          how2: '<b>Copy</b>Copy the line on its card.',
+          how3: '<b>Paste</b>Paste it to an agent like Claude Code or Codex. Keep the app running.',
+          jump: 'Nothing you like? <a href="#make">Make your own</a>, then <a href="#share">share it here</a>.',
+          kinds: 'Kinds',
+          search: 'Search by name, author or description',
+          searchAria: 'Search the gallery',
+          loading: 'Loading…',
+          makeTitle: 'Make your own',
+          makeIntro: 'No coding needed. Describe what you want and your agent builds it; it shows up in the running app right away. Keep the first part, <code>Read …AGENTS.md</code>, and change the rest to whatever you like.',
+          makeMod: 'mod — add a new feature to the screen',
+          makeLayout: 'Layout — rearrange the panes',
+          makeTheme: 'Theme — change the colors',
+          promptMakeMod: 'Read ~/.config/agent-hub/AGENTS.md and make a notes mod on the right where I can write down what I did today',
+          promptMakeLayout: 'Read ~/.config/agent-hub/AGENTS.md and make and apply a layout with a big terminal and a narrow project list',
+          promptMakeTheme: 'Read ~/.config/agent-hub/AGENTS.md and make and apply a theme that matches my current terminal colors',
+          copy: 'Copy',
+          copied: 'Copied',
+          tipMods: '<b>What a mod can do.</b> It sits in the left, right, top or bottom pane, in the status bar at the bottom, or in its own floating window. It can read the state of projects and agents, save values, show notifications, and add commands and shortcuts to the command palette.',
+          tipFix: '<b>Changing it.</b> If you don\'t like something, just say so: "make the text bigger", "move it to the left", "remove it". When the files change, the app reloads it right away. No need to restart the app.',
+          tipWhere: '<b>Where it lives.</b> As files in the settings folder (<code>~/.config/agent-hub/</code>). In the app\'s <b>Customize</b> window you can turn things on and off, move them, and remove them. The Customize window also shows the line that fits your computer, so you can copy it from there.',
+          tipCare: '<b>Be careful.</b> A mod must declare it if it runs programs, connects to the internet, or touches files outside its folder; the app blocks anything it did not declare. Don\'t ask for tokens or passwords to be written into mod code.',
+          shareTitle: 'Share what you made in the gallery',
+          shareIntro: 'No sign-up and no review queue. Push it to a public GitHub repository, add a topic, and this list finds it. The easiest way is to let your agent do it: it packages your work so it can be shared, asks whether it\'s OK to publish, then publishes it.',
+          promptShare: 'Read ~/.config/agent-hub/AGENTS.md and publish my notes mod to the gallery',
+          byHand: 'To do it by hand:',
+          step1: 'Make a folder laid out like the settings folder: <code>mods/&lt;name&gt;/</code>, <code>layouts/&lt;name&gt;.json</code>, <code>themes/&lt;name&gt;.json</code>',
+          step2: 'Next to them, add <code>RECIPE.md</code> (what it is, how it looks and behaves, what to watch out for) and <code>preview.png</code> (a screenshot, 16:9).',
+          step3: 'Push it to GitHub as a <b>public</b> repository.',
+          step4: 'On the repository page, click the gear next to "About" on the right and add the matching topic under Topics: <code>agent-hub-mod</code>, <code>agent-hub-layout</code> or <code>agent-hub-theme</code>. <b>Without a topic, the list can\'t find it.</b>',
+          note1: '<b>Share it right away.</b> No need to wait for the list; just hand over this line: <code>Read ~/.config/agent-hub/AGENTS.md and add this mod: https://github.com/&lt;your-account&gt;/&lt;repo&gt;</code>',
+          note2: '<b>It appears in the list within a day.</b> The list is rebuilt once a day. The date of the last build is at the bottom of this page.',
+          note3: '<b>Updating or removing.</b> Push your changes to the repository and they show up the next time the list is built. To remove it, take off the topic or make the repository private.',
+          note4: '<b>Before you publish.</b> Check that there are no tokens, passwords, your name, or paths from your computer. Once published, anyone can see it. If you let your agent do it, it checks and asks you.',
+          foot: '<strong>A mod is code you trust.</strong> It runs as-is inside the app and, if it declares so, can run programs or connect to the internet. Nobody reviews this list. Before adding anything, your agent reads the code and tells you what it does; decide after hearing that.',
+          tabAll: 'All',
+          tabLayout: 'Layouts',
+          tabMod: 'Mods',
+          tabTheme: 'Themes',
+          kindLayout: 'Layout',
+          kindMod: 'mod',
+          kindTheme: 'Theme',
+          useExec: 'Runs programs',
+          useFetch: 'Uses the internet',
+          useFiles: 'Reads and writes files',
+          addMod: 'Read ~/.config/agent-hub/AGENTS.md and add this mod: {url}',
+          addLayout: 'Read ~/.config/agent-hub/AGENTS.md and add this layout: {url}',
+          addTheme: 'Read ~/.config/agent-hub/AGENTS.md and add this theme: {url}',
+          copyAria: 'Copy the prompt for {title}',
+          previewAlt: 'Preview of {title}',
+          noPreview: 'No preview',
+          unknown: 'Unknown',
+          noDesc: 'No description.',
+          usesAria: 'What this mod uses',
+          tell: 'Tell your agent',
+          github: 'View on GitHub',
+          builtin: 'Included in the app',
+          recipe: 'Read the guide',
+          noMatch: 'Nothing matches. Try other words.',
+          empty: 'Nothing has been shared yet.',
+          updated: 'List last built: {date}',
+          failed: "Couldn't load the list. Try again in a moment.",
+        },
+        ko: {
+          title: 'Agent Hub 갤러리',
+          metaDesc: 'Agent Hub의 화면을 바꾸는 레이아웃 · mod · 테마. 한 줄을 복사해 에이전트에게 말하면 들어옵니다.',
+          product: 'Agent Hub 체험하기 →', download: 'Apple Silicon용 다운로드 ↓',
+          included: '앱 기본 제공', community: '커뮤니티 · 미검토',
+          eyebrow: 'Agent Hub 갤러리',
+          langLabel: '언어',
+          h1: '화면을 내 입맛대로.',
+          lede: '다른 사람이 만든 레이아웃 · mod · 테마입니다. 마음에 드는 것의 한 줄을 복사해 에이전트에게 말하면, 에이전트가 읽어 보고 넣어 줍니다.',
+          how1: '<b>고른다</b>아래에서 마음에 드는 것을 찾습니다.',
+          how2: '<b>복사한다</b>카드의 한 줄을 복사합니다.',
+          how3: '<b>말한다</b>Claude Code, Codex 같은 에이전트에게 붙여 넣습니다. 앱은 켜 둔 채로.',
+          jump: '마음에 드는 것이 없으면 <a href="#make">직접 만들고</a>, 만든 것은 <a href="#share">여기에 올릴</a> 수 있습니다.',
+          kinds: '종류',
+          search: '이름, 만든 사람, 설명으로 찾기',
+          searchAria: '갤러리에서 찾기',
+          loading: '불러오는 중…',
+          makeTitle: '직접 만들기',
+          makeIntro: '코드를 몰라도 됩니다. 원하는 것을 말로 설명하면 에이전트가 만들고, 켜 둔 앱에 바로 나타납니다. 앞부분 <code>…AGENTS.md 읽고</code>는 그대로 두고 뒷부분만 원하는 대로 바꾸세요.',
+          makeMod: 'mod — 화면에 새 기능 붙이기',
+          makeLayout: '레이아웃 — 칸 배치 바꾸기',
+          makeTheme: '테마 — 색 바꾸기',
+          promptMakeMod: '~/.config/agent-hub/AGENTS.md 읽고 오른쪽에 오늘 한 일을 적는 메모 mod를 만들어줘',
+          promptMakeLayout: '~/.config/agent-hub/AGENTS.md 읽고 터미널을 크게, 프로젝트 목록은 좁게 보는 레이아웃을 만들어서 적용해줘',
+          promptMakeTheme: '~/.config/agent-hub/AGENTS.md 읽고 지금 쓰는 터미널 색에 맞춘 테마를 만들어서 적용해줘',
+          copy: '복사',
+          copied: '복사됨',
+          tipMods: '<b>mod가 할 수 있는 것.</b> 화면의 왼쪽 · 오른쪽 · 위 · 아래 칸이나 아래 상태 표시줄, 또는 따로 뜨는 창에 섭니다. 프로젝트와 에이전트의 상태를 읽고, 값을 저장하고, 알림을 띄우고, 명령 팔레트에 명령과 단축키를 더할 수 있습니다.',
+          tipFix: '<b>고치기.</b> 마음에 안 들면 그대로 말하면 됩니다: "글자를 더 크게", "왼쪽으로 옮겨줘", "지워줘". 파일이 바뀌면 앱이 바로 다시 띄웁니다. 앱을 껐다 켤 필요가 없습니다.',
+          tipWhere: '<b>만든 것이 있는 곳.</b> 설정 폴더(<code>~/.config/agent-hub/</code>)에 파일로 있습니다. 앱의 <b>꾸미기</b> 창에서 켜고 끄고, 자리를 옮기고, 지울 수 있습니다. 꾸미기 창에는 내 컴퓨터에 맞는 한 줄이 적혀 있으니 거기서 복사해도 됩니다.',
+          tipCare: '<b>조심할 것.</b> mod가 프로그램을 실행하거나, 인터넷에 접속하거나, 폴더 밖 파일을 건드리려면 그렇게 적어 두어야 하고 적지 않은 것은 앱이 막습니다. 토큰이나 비밀번호를 mod 코드에 적어 달라고 하지 마세요.',
+          shareTitle: '내가 만든 것 갤러리에 올리기',
+          shareIntro: '신청하는 곳도, 기다릴 심사도 없습니다. 공개 GitHub 저장소에 올리고 주제(topic)를 달면 이 목록이 찾아서 싣습니다. 에이전트에게 맡기는 것이 가장 쉽습니다. 나눌 수 있는 모양으로 꾸리고, 올려도 되는지 물어본 뒤 올려 줍니다.',
+          promptShare: '~/.config/agent-hub/AGENTS.md 읽고 내 notes mod를 갤러리에 올려줘',
+          byHand: '손으로 하려면 이렇게 합니다.',
+          step1: '폴더를 하나 만들고 설정 폴더와 같은 모양으로 넣습니다: <code>mods/&lt;이름&gt;/</code>, <code>layouts/&lt;이름&gt;.json</code>, <code>themes/&lt;이름&gt;.json</code>',
+          step2: '그 옆에 <code>RECIPE.md</code>(무엇인지, 어떻게 보이고 움직이는지, 조심할 것)와 <code>preview.png</code>(화면 그림, 16:9)를 둡니다.',
+          step3: 'GitHub에 <b>공개(Public)</b> 저장소로 올립니다.',
+          step4: '저장소 첫 화면 오른쪽 "About" 옆의 톱니바퀴를 눌러 Topics에 <code>agent-hub-mod</code> · <code>agent-hub-layout</code> · <code>agent-hub-theme</code> 가운데 맞는 것을 적습니다. <b>주제가 없으면 목록이 찾지 못합니다.</b>',
+          note1: '<b>올린 즉시 나눌 수 있습니다.</b> 목록에 실리기를 기다릴 필요 없이 이 한 줄을 건네면 됩니다: <code>~/.config/agent-hub/AGENTS.md 읽고 이 mod 추가해줘: https://github.com/&lt;내 계정&gt;/&lt;저장소&gt;</code>',
+          note2: '<b>목록에는 하루 안에 나타납니다.</b> 이 목록은 하루에 한 번 다시 만듭니다. 마지막으로 만든 날짜는 이 쪽 맨 아래에 있습니다.',
+          note3: '<b>고치거나 내리기.</b> 고친 것을 저장소에 다시 올리면 다음에 목록을 만들 때 바뀝니다. 내리려면 주제를 떼거나 저장소를 비공개로 바꿉니다.',
+          note4: '<b>올리기 전에.</b> 토큰 · 비밀번호 · 내 이름 · 컴퓨터의 경로가 들어 있지 않은지 보세요. 올리면 누구나 봅니다. 에이전트에게 맡기면 확인하고 물어봅니다.',
+          foot: '<strong>mod는 믿는 코드입니다.</strong> 앱 안에서 그대로 실행되고, 적어 둔 경우 프로그램을 실행하거나 인터넷에 접속할 수 있습니다. 이 목록은 아무도 검토하지 않습니다. 넣기 전에 에이전트가 코드를 읽고 무엇을 하는지 알려 주니, 그 말을 듣고 정하세요.',
+          tabAll: '전체',
+          tabLayout: '레이아웃',
+          tabMod: 'mod',
+          tabTheme: '테마',
+          kindLayout: '레이아웃',
+          kindMod: 'mod',
+          kindTheme: '테마',
+          useExec: '프로그램 실행',
+          useFetch: '인터넷 접속',
+          useFiles: '파일 읽고 쓰기',
+          addMod: '~/.config/agent-hub/AGENTS.md 읽고 이 mod 추가해줘: {url}',
+          addLayout: '~/.config/agent-hub/AGENTS.md 읽고 이 레이아웃 추가해줘: {url}',
+          addTheme: '~/.config/agent-hub/AGENTS.md 읽고 이 테마 추가해줘: {url}',
+          copyAria: '{title} 넣는 말 복사',
+          previewAlt: '{title} 미리보기',
+          noPreview: '미리보기 없음',
+          unknown: '알 수 없음',
+          noDesc: '설명이 없습니다.',
+          usesAria: '이 mod가 쓰는 것',
+          tell: '에이전트에게 이렇게 말하세요',
+          github: 'GitHub에서 보기',
+          builtin: '앱에 들어 있음',
+          recipe: '설명서 읽기',
+          noMatch: '맞는 것이 없습니다. 다른 말로 찾아보세요.',
+          empty: '아직 올라온 것이 없습니다.',
+          updated: '목록을 마지막으로 만든 날: {date}',
+          failed: '목록을 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.',
+        },
+        ja: {
+          title: 'Agent Hub ギャラリー',
+          metaDesc: 'Agent Hub の画面を変えるレイアウト・mod・テーマ。1行コピーしてエージェントに渡せば追加されます。',
+          product: 'Agent Hub を試す →', download: 'Apple Silicon 版をダウンロード ↓',
+          included: 'アプリ同梱', community: 'コミュニティ · 未審査',
+          eyebrow: 'Agent Hub ギャラリー',
+          langLabel: '言語',
+          h1: '画面を自分好みに。',
+          lede: 'ほかの人が作ったレイアウト・mod・テーマです。気に入ったものの1行をコピーしてエージェントに渡すと、エージェントが中身を読んで追加してくれます。',
+          how1: '<b>選ぶ</b>下から気に入ったものを探します。',
+          how2: '<b>コピーする</b>カードの1行をコピーします。',
+          how3: '<b>伝える</b>Claude Code や Codex などのエージェントに貼り付けます。アプリは起動したままにします。',
+          jump: '気に入るものがなければ<a href="#make">自分で作って</a>、作ったものを<a href="#share">ここで公開</a>できます。',
+          kinds: '種類',
+          search: '名前・作者・説明で検索',
+          searchAria: 'ギャラリーを検索',
+          loading: '読み込み中…',
+          makeTitle: '自分で作る',
+          makeIntro: 'コードを知らなくても大丈夫です。欲しいものを言葉で説明すればエージェントが作り、起動中のアプリにすぐ表示されます。最初の <code>…AGENTS.md を読んで</code> はそのままにして、後ろだけ自由に変えてください。',
+          makeMod: 'mod — 画面に新しい機能を足す',
+          makeLayout: 'レイアウト — パネルの配置を変える',
+          makeTheme: 'テーマ — 色を変える',
+          promptMakeMod: '~/.config/agent-hub/AGENTS.md を読んで、今日やったことを書き留めるメモ mod を右側に作って',
+          promptMakeLayout: '~/.config/agent-hub/AGENTS.md を読んで、ターミナルを大きく、プロジェクト一覧を狭くしたレイアウトを作って適用して',
+          promptMakeTheme: '~/.config/agent-hub/AGENTS.md を読んで、今使っているターミナルの色に合わせたテーマを作って適用して',
+          copy: 'コピー',
+          copied: 'コピー済み',
+          tipMods: '<b>mod でできること。</b>画面の左・右・上・下のパネル、下のステータスバー、または独立したウィンドウに置けます。プロジェクトやエージェントの状態を読み、値を保存し、通知を出し、コマンドパレットにコマンドやショートカットを追加できます。',
+          tipFix: '<b>直す。</b>気に入らなければそのまま伝えてください:「文字を大きく」「左に移して」「消して」。ファイルが変わるとアプリがすぐに読み込み直します。アプリを再起動する必要はありません。',
+          tipWhere: '<b>作ったものの場所。</b>設定フォルダ(<code>~/.config/agent-hub/</code>)にファイルとしてあります。アプリの<b>カスタマイズ</b>ウィンドウでオン・オフ、移動、削除ができます。カスタマイズウィンドウには自分のパソコンに合った1行が書かれているので、そこからコピーしても構いません。',
+          tipCare: '<b>注意すること。</b>mod がプログラムを実行したり、インターネットに接続したり、フォルダ外のファイルに触れたりするには、そのことを宣言する必要があり、宣言していないものはアプリがブロックします。トークンやパスワードを mod のコードに書くよう頼まないでください。',
+          shareTitle: '作ったものをギャラリーで公開する',
+          shareIntro: '申請も審査待ちもありません。公開の GitHub リポジトリに置いてトピックを付ければ、この一覧が見つけて載せます。いちばん簡単なのはエージェントに任せることです。共有できる形にまとめ、公開してよいか確認してから公開してくれます。',
+          promptShare: '~/.config/agent-hub/AGENTS.md を読んで、私の notes mod をギャラリーに公開して',
+          byHand: '手作業でする場合:',
+          step1: 'フォルダを作り、設定フォルダと同じ構成で入れます: <code>mods/&lt;名前&gt;/</code>、<code>layouts/&lt;名前&gt;.json</code>、<code>themes/&lt;名前&gt;.json</code>',
+          step2: 'その隣に <code>RECIPE.md</code>(何か、どう見えてどう動くか、注意点)と <code>preview.png</code>(画面のスクリーンショット、16:9)を置きます。',
+          step3: 'GitHub に<b>公開(Public)</b>リポジトリとしてプッシュします。',
+          step4: 'リポジトリのトップページ右側「About」の横の歯車をクリックし、Topics に <code>agent-hub-mod</code>・<code>agent-hub-layout</code>・<code>agent-hub-theme</code> のうち合うものを入力します。<b>トピックがないと一覧に見つかりません。</b>',
+          note1: '<b>公開したらすぐに共有できます。</b>一覧に載るのを待たずに、この1行を渡すだけです: <code>~/.config/agent-hub/AGENTS.md を読んで、この mod を追加して: https://github.com/&lt;アカウント&gt;/&lt;リポジトリ&gt;</code>',
+          note2: '<b>一覧には1日以内に表示されます。</b>この一覧は1日1回作り直されます。最後に作った日付はこのページのいちばん下にあります。',
+          note3: '<b>更新・取り下げ。</b>変更をリポジトリにプッシュすれば、次に一覧を作るときに反映されます。取り下げるには、トピックを外すかリポジトリを非公開にします。',
+          note4: '<b>公開する前に。</b>トークン・パスワード・自分の名前・パソコン上のパスが含まれていないか確認してください。公開すると誰でも見られます。エージェントに任せれば、確認して尋ねてくれます。',
+          foot: '<strong>mod は信頼して使うコードです。</strong>アプリの中でそのまま実行され、宣言していればプログラムを実行したりインターネットに接続したりできます。この一覧は誰も審査していません。追加する前にエージェントがコードを読んで何をするか教えてくれるので、それを聞いてから決めてください。',
+          tabAll: 'すべて',
+          tabLayout: 'レイアウト',
+          tabMod: 'mod',
+          tabTheme: 'テーマ',
+          kindLayout: 'レイアウト',
+          kindMod: 'mod',
+          kindTheme: 'テーマ',
+          useExec: 'プログラム実行',
+          useFetch: 'インターネット接続',
+          useFiles: 'ファイルの読み書き',
+          addMod: '~/.config/agent-hub/AGENTS.md を読んで、この mod を追加して: {url}',
+          addLayout: '~/.config/agent-hub/AGENTS.md を読んで、このレイアウトを追加して: {url}',
+          addTheme: '~/.config/agent-hub/AGENTS.md を読んで、このテーマを追加して: {url}',
+          copyAria: '{title} を追加する文をコピー',
+          previewAlt: '{title} のプレビュー',
+          noPreview: 'プレビューなし',
+          unknown: '不明',
+          noDesc: '説明はありません。',
+          usesAria: 'この mod が使うもの',
+          tell: 'エージェントにこう伝えてください',
+          github: 'GitHub で見る',
+          builtin: 'アプリに同梱',
+          recipe: '説明書を読む',
+          noMatch: '一致するものがありません。別の言葉で探してください。',
+          empty: 'まだ何も公開されていません。',
+          updated: '一覧の最終作成日: {date}',
+          failed: '一覧を読み込めませんでした。しばらくしてから開き直してください。',
+        },
+        zh: {
+          title: 'Agent Hub 作品库',
+          metaDesc: '改变 Agent Hub 界面的布局、mod 和主题。复制一行发给你的代理，即可添加。',
+          product: '体验 Agent Hub →', download: '下载 Apple Silicon 版 ↓',
+          included: '应用内置', community: '社区 · 未审核',
+          eyebrow: 'Agent Hub 作品库',
+          langLabel: '语言',
+          h1: '界面，按你的喜好来。',
+          lede: '这里是其他人制作的布局、mod 和主题。复制你喜欢的那一行发给代理，代理会先阅读代码，再帮你添加。',
+          how1: '<b>挑选</b>在下方找到你喜欢的。',
+          how2: '<b>复制</b>复制卡片上的那一行。',
+          how3: '<b>告诉代理</b>粘贴给 Claude Code、Codex 等代理。保持应用运行。',
+          jump: '没有喜欢的？可以<a href="#make">自己做一个</a>，做好后<a href="#share">发布到这里</a>。',
+          kinds: '类型',
+          search: '按名称、作者或描述搜索',
+          searchAria: '搜索作品库',
+          loading: '正在加载…',
+          makeTitle: '自己制作',
+          makeIntro: '不需要懂代码。用文字描述你想要的，代理就会做出来，并立即出现在运行中的应用里。保留开头的 <code>阅读 …AGENTS.md</code>，只改后面的部分。',
+          makeMod: 'mod — 给界面加新功能',
+          makeLayout: '布局 — 调整面板位置',
+          makeTheme: '主题 — 换颜色',
+          promptMakeMod: '阅读 ~/.config/agent-hub/AGENTS.md，在右侧做一个记录今天做了什么的笔记 mod',
+          promptMakeLayout: '阅读 ~/.config/agent-hub/AGENTS.md，做一个终端大、项目列表窄的布局并应用',
+          promptMakeTheme: '阅读 ~/.config/agent-hub/AGENTS.md，做一个与我当前终端配色相配的主题并应用',
+          copy: '复制',
+          copied: '已复制',
+          tipMods: '<b>mod 能做什么。</b>它可以放在界面左、右、上、下的面板，底部状态栏，或单独的浮动窗口中。它能读取项目和代理的状态、保存数据、显示通知，并向命令面板添加命令和快捷键。',
+          tipFix: '<b>修改。</b>不满意就直接说：“字再大一点”“移到左边”“删掉它”。文件一变，应用会立即重新加载，无需重启应用。',
+          tipWhere: '<b>文件在哪里。</b>以文件形式保存在设置文件夹（<code>~/.config/agent-hub/</code>）中。在应用的<b>自定义</b>窗口里可以开关、移动和删除。自定义窗口里也写着适合你电脑的那一行，可以直接从那里复制。',
+          tipCare: '<b>注意。</b>mod 若要运行程序、连接互联网或访问其文件夹以外的文件，必须事先声明，未声明的操作会被应用拦截。不要让代理把令牌或密码写进 mod 代码。',
+          shareTitle: '把你的作品发布到作品库',
+          shareIntro: '无需申请，也没有审核。上传到公开的 GitHub 仓库并添加主题标签（topic），本列表就会找到并收录。最简单的是交给代理：它会整理成可分享的形式，先问你能否发布，然后再发布。',
+          promptShare: '阅读 ~/.config/agent-hub/AGENTS.md，把我的 notes mod 发布到作品库',
+          byHand: '手动操作：',
+          step1: '新建一个文件夹，按照设置文件夹的结构放入：<code>mods/&lt;名称&gt;/</code>、<code>layouts/&lt;名称&gt;.json</code>、<code>themes/&lt;名称&gt;.json</code>',
+          step2: '在旁边放上 <code>RECIPE.md</code>（是什么、外观和行为、注意事项）和 <code>preview.png</code>（界面截图，16:9）。',
+          step3: '以<b>公开（Public）</b>仓库推送到 GitHub。',
+          step4: '在仓库首页右侧 “About” 旁点击齿轮，在 Topics 中填写对应的标签：<code>agent-hub-mod</code>、<code>agent-hub-layout</code> 或 <code>agent-hub-theme</code>。<b>没有标签，列表就找不到它。</b>',
+          note1: '<b>发布后即可分享。</b>不必等待收录，直接把这一行发给别人：<code>阅读 ~/.config/agent-hub/AGENTS.md，然后添加这个 mod：https://github.com/&lt;你的账号&gt;/&lt;仓库&gt;</code>',
+          note2: '<b>一天内出现在列表中。</b>列表每天重新生成一次。最后一次生成的日期在本页底部。',
+          note3: '<b>更新或下架。</b>把修改推送到仓库，下次生成列表时就会更新。要下架，移除标签或把仓库设为私有。',
+          note4: '<b>发布之前。</b>检查是否包含令牌、密码、你的名字或电脑上的路径。发布后任何人都能看到。交给代理的话，它会检查并询问你。',
+          foot: '<strong>mod 是你信任的代码。</strong>它在应用内直接运行，若有声明，还能运行程序或连接互联网。本列表无人审核。添加前，代理会阅读代码并告诉你它做什么，听完再决定。',
+          tabAll: '全部',
+          tabLayout: '布局',
+          tabMod: 'mod',
+          tabTheme: '主题',
+          kindLayout: '布局',
+          kindMod: 'mod',
+          kindTheme: '主题',
+          useExec: '运行程序',
+          useFetch: '连接互联网',
+          useFiles: '读写文件',
+          addMod: '阅读 ~/.config/agent-hub/AGENTS.md，然后添加这个 mod：{url}',
+          addLayout: '阅读 ~/.config/agent-hub/AGENTS.md，然后添加这个布局：{url}',
+          addTheme: '阅读 ~/.config/agent-hub/AGENTS.md，然后添加这个主题：{url}',
+          copyAria: '复制添加 {title} 的指令',
+          previewAlt: '{title} 预览',
+          noPreview: '无预览',
+          unknown: '未知',
+          noDesc: '暂无描述。',
+          usesAria: '此 mod 使用的权限',
+          tell: '这样告诉你的代理',
+          github: '在 GitHub 上查看',
+          builtin: '已内置于应用',
+          recipe: '阅读说明',
+          noMatch: '没有匹配的结果。换个词试试。',
+          empty: '还没有人发布作品。',
+          updated: '列表最后生成于：{date}',
+          failed: '无法加载列表。请稍后再打开。',
+        },
+        es: {
+          title: 'Galería de Agent Hub',
+          metaDesc: 'Diseños, mods y temas que cambian el aspecto de Agent Hub. Copia una línea, dásela a tu agente y se añade.',
+          product: 'Probar Agent Hub →', download: 'Descargar para Apple Silicon ↓',
+          included: 'Incluido en la app', community: 'Comunidad · sin revisar',
+          eyebrow: 'Galería de Agent Hub',
+          langLabel: 'Idioma',
+          h1: 'Deja la pantalla a tu gusto.',
+          lede: 'Diseños, mods y temas creados por otras personas. Copia la línea del que te guste y dásela a tu agente: leerá el código y lo añadirá por ti.',
+          how1: '<b>Elige</b>Busca abajo algo que te guste.',
+          how2: '<b>Copia</b>Copia la línea de su tarjeta.',
+          how3: '<b>Pégala</b>Pégala en un agente como Claude Code o Codex. Deja la app abierta.',
+          jump: '¿No encuentras nada? <a href="#make">Crea el tuyo</a> y <a href="#share">compártelo aquí</a>.',
+          kinds: 'Tipos',
+          search: 'Buscar por nombre, autor o descripción',
+          searchAria: 'Buscar en la galería',
+          loading: 'Cargando…',
+          makeTitle: 'Crea el tuyo',
+          makeIntro: 'No hace falta saber programar. Describe lo que quieres y tu agente lo crea; aparece al instante en la app abierta. Deja la primera parte, <code>Lee …AGENTS.md</code>, y cambia el resto como quieras.',
+          makeMod: 'mod — añade una función a la pantalla',
+          makeLayout: 'Diseño — reorganiza los paneles',
+          makeTheme: 'Tema — cambia los colores',
+          promptMakeMod: 'Lee ~/.config/agent-hub/AGENTS.md y crea un mod de notas a la derecha para apuntar lo que hice hoy',
+          promptMakeLayout: 'Lee ~/.config/agent-hub/AGENTS.md y crea y aplica un diseño con la terminal grande y la lista de proyectos estrecha',
+          promptMakeTheme: 'Lee ~/.config/agent-hub/AGENTS.md y crea y aplica un tema que combine con los colores de mi terminal actual',
+          copy: 'Copiar',
+          copied: 'Copiado',
+          tipMods: '<b>Qué puede hacer un mod.</b> Se coloca en el panel izquierdo, derecho, superior o inferior, en la barra de estado o en su propia ventana flotante. Puede leer el estado de proyectos y agentes, guardar valores, mostrar notificaciones y añadir comandos y atajos a la paleta de comandos.',
+          tipFix: '<b>Cambiarlo.</b> Si algo no te gusta, dilo sin más: «letra más grande», «muévelo a la izquierda», «quítalo». Cuando cambian los archivos, la app lo recarga al momento. No hace falta reiniciarla.',
+          tipWhere: '<b>Dónde está.</b> Como archivos en la carpeta de ajustes (<code>~/.config/agent-hub/</code>). En la ventana <b>Personalizar</b> de la app puedes activarlo, desactivarlo, moverlo y quitarlo. Esa ventana también muestra la línea adecuada para tu equipo, por si prefieres copiarla de ahí.',
+          tipCare: '<b>Ten cuidado.</b> Un mod debe declarar si ejecuta programas, se conecta a internet o toca archivos fuera de su carpeta; la app bloquea todo lo que no declare. No pidas que se escriban tokens ni contraseñas en el código de un mod.',
+          shareTitle: 'Comparte en la galería lo que has creado',
+          shareIntro: 'Sin registro ni cola de revisión. Súbelo a un repositorio público de GitHub, añade un topic y esta lista lo encontrará. Lo más fácil es dejar que lo haga tu agente: lo prepara para compartirlo, te pregunta si puede publicarlo y lo publica.',
+          promptShare: 'Lee ~/.config/agent-hub/AGENTS.md y publica mi mod notes en la galería',
+          byHand: 'Para hacerlo a mano:',
+          step1: 'Crea una carpeta con la misma estructura que la carpeta de ajustes: <code>mods/&lt;nombre&gt;/</code>, <code>layouts/&lt;nombre&gt;.json</code>, <code>themes/&lt;nombre&gt;.json</code>',
+          step2: 'Al lado, añade <code>RECIPE.md</code> (qué es, cómo se ve y se comporta, qué tener en cuenta) y <code>preview.png</code> (una captura, 16:9).',
+          step3: 'Súbelo a GitHub como repositorio <b>público</b>.',
+          step4: 'En la página del repositorio, pulsa el engranaje junto a «About», a la derecha, y añade en Topics el que corresponda: <code>agent-hub-mod</code>, <code>agent-hub-layout</code> o <code>agent-hub-theme</code>. <b>Sin topic, la lista no lo encuentra.</b>',
+          note1: '<b>Compártelo enseguida.</b> No hace falta esperar a la lista; basta con pasar esta línea: <code>Lee ~/.config/agent-hub/AGENTS.md y añade este mod: https://github.com/&lt;tu-cuenta&gt;/&lt;repositorio&gt;</code>',
+          note2: '<b>Aparece en la lista en menos de un día.</b> La lista se regenera una vez al día. La fecha de la última vez está al final de esta página.',
+          note3: '<b>Actualizar o retirar.</b> Sube los cambios al repositorio y se verán la próxima vez que se genere la lista. Para retirarlo, quita el topic o haz privado el repositorio.',
+          note4: '<b>Antes de publicar.</b> Comprueba que no haya tokens, contraseñas, tu nombre ni rutas de tu equipo. Una vez publicado, cualquiera puede verlo. Si se lo encargas a tu agente, lo revisa y te pregunta.',
+          foot: '<strong>Un mod es código en el que confías.</strong> Se ejecuta tal cual dentro de la app y, si lo declara, puede ejecutar programas o conectarse a internet. Nadie revisa esta lista. Antes de añadir nada, tu agente lee el código y te dice qué hace; decide después de oírlo.',
+          tabAll: 'Todo',
+          tabLayout: 'Diseños',
+          tabMod: 'Mods',
+          tabTheme: 'Temas',
+          kindLayout: 'Diseño',
+          kindMod: 'mod',
+          kindTheme: 'Tema',
+          useExec: 'Ejecuta programas',
+          useFetch: 'Usa internet',
+          useFiles: 'Lee y escribe archivos',
+          addMod: 'Lee ~/.config/agent-hub/AGENTS.md y añade este mod: {url}',
+          addLayout: 'Lee ~/.config/agent-hub/AGENTS.md y añade este diseño: {url}',
+          addTheme: 'Lee ~/.config/agent-hub/AGENTS.md y añade este tema: {url}',
+          copyAria: 'Copiar la instrucción para {title}',
+          previewAlt: 'Vista previa de {title}',
+          noPreview: 'Sin vista previa',
+          unknown: 'Desconocido',
+          noDesc: 'Sin descripción.',
+          usesAria: 'Qué usa este mod',
+          tell: 'Dile esto a tu agente',
+          github: 'Ver en GitHub',
+          builtin: 'Incluido en la app',
+          recipe: 'Leer la guía',
+          noMatch: 'No hay coincidencias. Prueba con otras palabras.',
+          empty: 'Todavía no se ha compartido nada.',
+          updated: 'Lista generada por última vez: {date}',
+          failed: 'No se pudo cargar la lista. Vuelve a intentarlo en un momento.',
+        },
+        fr: {
+          title: 'Galerie Agent Hub',
+          metaDesc: 'Dispositions, mods et thèmes qui changent l\'apparence d\'Agent Hub. Copiez une ligne, donnez-la à votre agent, et c\'est ajouté.',
+          product: 'Essayer Agent Hub →', download: 'Télécharger pour Apple Silicon ↓',
+          included: 'Fourni avec l’application', community: 'Communauté · non vérifié',
+          eyebrow: 'Galerie Agent Hub',
+          langLabel: 'Langue',
+          h1: 'Un écran à votre goût.',
+          lede: 'Des dispositions, mods et thèmes créés par d\'autres. Copiez la ligne de celui qui vous plaît et donnez-la à votre agent : il lit le code et l\'ajoute pour vous.',
+          how1: '<b>Choisir</b>Trouvez ci-dessous ce qui vous plaît.',
+          how2: '<b>Copier</b>Copiez la ligne de sa carte.',
+          how3: '<b>Coller</b>Collez-la dans un agent comme Claude Code ou Codex. Laissez l\'app ouverte.',
+          jump: 'Rien ne vous plaît ? <a href="#make">Créez le vôtre</a>, puis <a href="#share">partagez-le ici</a>.',
+          kinds: 'Types',
+          search: 'Rechercher par nom, auteur ou description',
+          searchAria: 'Rechercher dans la galerie',
+          loading: 'Chargement…',
+          makeTitle: 'Créer le vôtre',
+          makeIntro: 'Inutile de savoir coder. Décrivez ce que vous voulez et votre agent le crée ; il apparaît aussitôt dans l\'app ouverte. Gardez le début, <code>Lisez …AGENTS.md</code>, et changez le reste à votre guise.',
+          makeMod: 'mod — ajouter une fonction à l\'écran',
+          makeLayout: 'Disposition — réorganiser les panneaux',
+          makeTheme: 'Thème — changer les couleurs',
+          promptMakeMod: 'Lisez ~/.config/agent-hub/AGENTS.md et créez à droite un mod de notes pour noter ce que j\'ai fait aujourd\'hui',
+          promptMakeLayout: 'Lisez ~/.config/agent-hub/AGENTS.md, puis créez et appliquez une disposition avec un grand terminal et une liste de projets étroite',
+          promptMakeTheme: 'Lisez ~/.config/agent-hub/AGENTS.md, puis créez et appliquez un thème assorti aux couleurs de mon terminal actuel',
+          copy: 'Copier',
+          copied: 'Copié',
+          tipMods: '<b>Ce qu\'un mod peut faire.</b> Il se place dans le panneau de gauche, de droite, du haut ou du bas, dans la barre d\'état ou dans sa propre fenêtre flottante. Il peut lire l\'état des projets et des agents, enregistrer des valeurs, afficher des notifications et ajouter des commandes et des raccourcis à la palette de commandes.',
+          tipFix: '<b>Le modifier.</b> Si quelque chose ne vous plaît pas, dites-le simplement : « texte plus grand », « déplace-le à gauche », « supprime-le ». Dès que les fichiers changent, l\'app le recharge. Inutile de la redémarrer.',
+          tipWhere: '<b>Où il se trouve.</b> Sous forme de fichiers dans le dossier de réglages (<code>~/.config/agent-hub/</code>). Dans la fenêtre <b>Personnaliser</b> de l\'app, vous pouvez l\'activer, le désactiver, le déplacer et le supprimer. Cette fenêtre affiche aussi la ligne adaptée à votre ordinateur, que vous pouvez copier.',
+          tipCare: '<b>Attention.</b> Un mod doit déclarer s\'il exécute des programmes, se connecte à Internet ou touche des fichiers hors de son dossier ; l\'app bloque tout ce qui n\'est pas déclaré. Ne demandez pas d\'écrire des jetons ou des mots de passe dans le code d\'un mod.',
+          shareTitle: 'Partager votre création dans la galerie',
+          shareIntro: 'Pas d\'inscription ni de file de validation. Publiez-la dans un dépôt GitHub public, ajoutez un topic, et cette liste la trouve. Le plus simple est de laisser faire votre agent : il la prépare pour le partage, vous demande s\'il peut la publier, puis la publie.',
+          promptShare: 'Lisez ~/.config/agent-hub/AGENTS.md et publiez mon mod notes dans la galerie',
+          byHand: 'Pour le faire à la main :',
+          step1: 'Créez un dossier organisé comme le dossier de réglages : <code>mods/&lt;nom&gt;/</code>, <code>layouts/&lt;nom&gt;.json</code>, <code>themes/&lt;nom&gt;.json</code>',
+          step2: 'À côté, ajoutez <code>RECIPE.md</code> (ce que c\'est, son apparence et son fonctionnement, les points d\'attention) et <code>preview.png</code> (une capture d\'écran, 16:9).',
+          step3: 'Envoyez-le sur GitHub dans un dépôt <b>public</b>.',
+          step4: 'Sur la page du dépôt, cliquez sur l\'engrenage à côté de « About », à droite, et ajoutez le topic correspondant dans Topics : <code>agent-hub-mod</code>, <code>agent-hub-layout</code> ou <code>agent-hub-theme</code>. <b>Sans topic, la liste ne le trouve pas.</b>',
+          note1: '<b>Partagez-le tout de suite.</b> Inutile d\'attendre la liste ; il suffit de transmettre cette ligne : <code>Lisez ~/.config/agent-hub/AGENTS.md et ajoutez ce mod : https://github.com/&lt;votre-compte&gt;/&lt;dépôt&gt;</code>',
+          note2: '<b>Il apparaît dans la liste en moins d\'un jour.</b> La liste est reconstruite une fois par jour. La date de la dernière génération figure en bas de cette page.',
+          note3: '<b>Mettre à jour ou retirer.</b> Envoyez vos modifications dans le dépôt : elles apparaîtront à la prochaine génération de la liste. Pour retirer, enlevez le topic ou rendez le dépôt privé.',
+          note4: '<b>Avant de publier.</b> Vérifiez qu\'il n\'y a ni jetons, ni mots de passe, ni votre nom, ni chemins de votre ordinateur. Une fois publié, tout le monde peut le voir. Si vous laissez faire votre agent, il vérifie et vous demande.',
+          foot: '<strong>Un mod est du code auquel vous faites confiance.</strong> Il s\'exécute tel quel dans l\'app et, s\'il le déclare, peut lancer des programmes ou se connecter à Internet. Personne ne vérifie cette liste. Avant tout ajout, votre agent lit le code et vous dit ce qu\'il fait ; décidez après l\'avoir entendu.',
+          tabAll: 'Tout',
+          tabLayout: 'Dispositions',
+          tabMod: 'Mods',
+          tabTheme: 'Thèmes',
+          kindLayout: 'Disposition',
+          kindMod: 'mod',
+          kindTheme: 'Thème',
+          useExec: 'Exécute des programmes',
+          useFetch: 'Accède à Internet',
+          useFiles: 'Lit et écrit des fichiers',
+          addMod: 'Lisez ~/.config/agent-hub/AGENTS.md et ajoutez ce mod : {url}',
+          addLayout: 'Lisez ~/.config/agent-hub/AGENTS.md et ajoutez cette disposition : {url}',
+          addTheme: 'Lisez ~/.config/agent-hub/AGENTS.md et ajoutez ce thème : {url}',
+          copyAria: 'Copier la demande pour {title}',
+          previewAlt: 'Aperçu de {title}',
+          noPreview: 'Pas d\'aperçu',
+          unknown: 'Inconnu',
+          noDesc: 'Aucune description.',
+          usesAria: 'Ce que ce mod utilise',
+          tell: 'Dites ceci à votre agent',
+          github: 'Voir sur GitHub',
+          builtin: 'Inclus dans l\'app',
+          recipe: 'Lire le guide',
+          noMatch: 'Aucun résultat. Essayez d\'autres mots.',
+          empty: 'Rien n\'a encore été partagé.',
+          updated: 'Liste générée le : {date}',
+          failed: 'Impossible de charger la liste. Réessayez dans un instant.',
+        },
+        de: {
+          title: 'Agent Hub Galerie',
+          metaDesc: 'Layouts, Mods und Themes, die das Aussehen von Agent Hub verändern. Eine Zeile kopieren, deinem Agenten geben – fertig.',
+          product: 'Agent Hub testen →', download: 'Für Apple Silicon laden ↓',
+          included: 'In der App enthalten', community: 'Community · ungeprüft',
+          eyebrow: 'Agent Hub Galerie',
+          langLabel: 'Sprache',
+          h1: 'Dein Bildschirm, wie du ihn willst.',
+          lede: 'Layouts, Mods und Themes von anderen. Kopiere die Zeile zu dem, was dir gefällt, und gib sie deinem Agenten: Er liest den Code und fügt es für dich hinzu.',
+          how1: '<b>Auswählen</b>Such dir unten etwas aus.',
+          how2: '<b>Kopieren</b>Kopiere die Zeile auf der Karte.',
+          how3: '<b>Einfügen</b>Füge sie in einen Agenten wie Claude Code oder Codex ein. Lass die App dabei laufen.',
+          jump: 'Nichts dabei? <a href="#make">Bau dein eigenes</a> und <a href="#share">teile es hier</a>.',
+          kinds: 'Arten',
+          search: 'Nach Name, Autor oder Beschreibung suchen',
+          searchAria: 'Galerie durchsuchen',
+          loading: 'Wird geladen…',
+          makeTitle: 'Selbst bauen',
+          makeIntro: 'Programmierkenntnisse brauchst du nicht. Beschreib, was du willst, und dein Agent baut es; es erscheint sofort in der laufenden App. Lass den Anfang <code>Lies …AGENTS.md</code> stehen und ändere nur den Rest.',
+          makeMod: 'mod — dem Bildschirm eine neue Funktion geben',
+          makeLayout: 'Layout — Bereiche neu anordnen',
+          makeTheme: 'Theme — Farben ändern',
+          promptMakeMod: 'Lies ~/.config/agent-hub/AGENTS.md und bau rechts einen Notizen-Mod, in dem ich aufschreiben kann, was ich heute gemacht habe',
+          promptMakeLayout: 'Lies ~/.config/agent-hub/AGENTS.md, bau ein Layout mit großem Terminal und schmaler Projektliste und wende es an',
+          promptMakeTheme: 'Lies ~/.config/agent-hub/AGENTS.md, bau ein Theme passend zu meinen aktuellen Terminalfarben und wende es an',
+          copy: 'Kopieren',
+          copied: 'Kopiert',
+          tipMods: '<b>Was ein Mod kann.</b> Er sitzt im linken, rechten, oberen oder unteren Bereich, in der Statusleiste unten oder in einem eigenen schwebenden Fenster. Er kann den Status von Projekten und Agenten lesen, Werte speichern, Mitteilungen anzeigen und der Befehlspalette Befehle und Tastenkürzel hinzufügen.',
+          tipFix: '<b>Ändern.</b> Gefällt dir etwas nicht, sag es einfach: „Schrift größer“, „nach links verschieben“, „entfernen“. Sobald sich die Dateien ändern, lädt die App es neu. Ein Neustart ist nicht nötig.',
+          tipWhere: '<b>Wo es liegt.</b> Als Dateien im Einstellungsordner (<code>~/.config/agent-hub/</code>). Im Fenster <b>Anpassen</b> der App kannst du es ein- und ausschalten, verschieben und entfernen. Dort steht auch die passende Zeile für deinen Computer zum Kopieren.',
+          tipCare: '<b>Vorsicht.</b> Ein Mod muss angeben, ob er Programme ausführt, ins Internet geht oder Dateien außerhalb seines Ordners anfasst; alles, was nicht angegeben ist, blockiert die App. Lass keine Tokens oder Passwörter in Mod-Code schreiben.',
+          shareTitle: 'Teile deine Arbeit in der Galerie',
+          shareIntro: 'Keine Anmeldung, keine Prüfwarteschlange. Lade es in ein öffentliches GitHub-Repository hoch, füge ein Topic hinzu, und diese Liste findet es. Am einfachsten überlässt du es deinem Agenten: Er bringt es in eine teilbare Form, fragt, ob er es veröffentlichen darf, und veröffentlicht es dann.',
+          promptShare: 'Lies ~/.config/agent-hub/AGENTS.md und veröffentliche meinen notes-Mod in der Galerie',
+          byHand: 'Von Hand geht es so:',
+          step1: 'Leg einen Ordner an, aufgebaut wie der Einstellungsordner: <code>mods/&lt;name&gt;/</code>, <code>layouts/&lt;name&gt;.json</code>, <code>themes/&lt;name&gt;.json</code>',
+          step2: 'Leg daneben <code>RECIPE.md</code> (was es ist, wie es aussieht und sich verhält, worauf zu achten ist) und <code>preview.png</code> (ein Screenshot, 16:9).',
+          step3: 'Lade es als <b>öffentliches</b> Repository auf GitHub hoch.',
+          step4: 'Klick auf der Repository-Seite rechts auf das Zahnrad neben „About“ und trag unter Topics das passende ein: <code>agent-hub-mod</code>, <code>agent-hub-layout</code> oder <code>agent-hub-theme</code>. <b>Ohne Topic findet die Liste es nicht.</b>',
+          note1: '<b>Sofort teilbar.</b> Du musst nicht auf die Liste warten; gib einfach diese Zeile weiter: <code>Lies ~/.config/agent-hub/AGENTS.md und füge diesen Mod hinzu: https://github.com/&lt;dein-konto&gt;/&lt;repository&gt;</code>',
+          note2: '<b>Innerhalb eines Tages in der Liste.</b> Die Liste wird einmal täglich neu erstellt. Das Datum der letzten Erstellung steht unten auf dieser Seite.',
+          note3: '<b>Aktualisieren oder zurückziehen.</b> Lade Änderungen ins Repository hoch; sie erscheinen bei der nächsten Erstellung der Liste. Zum Zurückziehen entfernst du das Topic oder stellst das Repository auf privat.',
+          note4: '<b>Vor dem Veröffentlichen.</b> Prüfe, dass keine Tokens, Passwörter, dein Name oder Pfade von deinem Computer enthalten sind. Veröffentlicht kann es jeder sehen. Überlässt du es deinem Agenten, prüft er das und fragt nach.',
+          foot: '<strong>Ein Mod ist Code, dem du vertraust.</strong> Er läuft unverändert in der App und kann, wenn er es angibt, Programme ausführen oder ins Internet gehen. Niemand prüft diese Liste. Bevor du etwas hinzufügst, liest dein Agent den Code und sagt dir, was er tut; entscheide danach.',
+          tabAll: 'Alle',
+          tabLayout: 'Layouts',
+          tabMod: 'Mods',
+          tabTheme: 'Themes',
+          kindLayout: 'Layout',
+          kindMod: 'mod',
+          kindTheme: 'Theme',
+          useExec: 'Führt Programme aus',
+          useFetch: 'Nutzt das Internet',
+          useFiles: 'Liest und schreibt Dateien',
+          addMod: 'Lies ~/.config/agent-hub/AGENTS.md und füge diesen Mod hinzu: {url}',
+          addLayout: 'Lies ~/.config/agent-hub/AGENTS.md und füge dieses Layout hinzu: {url}',
+          addTheme: 'Lies ~/.config/agent-hub/AGENTS.md und füge dieses Theme hinzu: {url}',
+          copyAria: 'Anweisung für {title} kopieren',
+          previewAlt: 'Vorschau von {title}',
+          noPreview: 'Keine Vorschau',
+          unknown: 'Unbekannt',
+          noDesc: 'Keine Beschreibung.',
+          usesAria: 'Was dieser Mod nutzt',
+          tell: 'Sag deinem Agenten',
+          github: 'Auf GitHub ansehen',
+          builtin: 'In der App enthalten',
+          recipe: 'Anleitung lesen',
+          noMatch: 'Keine Treffer. Versuch es mit anderen Wörtern.',
+          empty: 'Noch nichts geteilt.',
+          updated: 'Liste zuletzt erstellt: {date}',
+          failed: 'Die Liste konnte nicht geladen werden. Versuch es gleich noch einmal.',
+        },
+      };
+
+      // 언어 고르기: 주소의 ?lang=xx, 저장해 둔 것, 브라우저의 언어, 그리고 영어.
+      const supported = (code) => {
+        const base = typeof code === 'string' ? code.toLowerCase().split(/[-_]/)[0] : '';
+        return LANGS.includes(base) ? base : null;
+      };
+      const stored = () => {
+        try {
+          return localStorage.getItem('lang');
+        } catch (_) {
+          return null;
+        }
+      };
+      function chooseLang() {
+        const fromUrl = supported(new URLSearchParams(location.search).get('lang'));
+        if (fromUrl) return fromUrl;
+        const saved = supported(stored());
+        if (saved) return saved;
+        for (const code of navigator.languages || [navigator.language]) {
+          const found = supported(code);
+          if (found) return found;
+        }
+        return 'en';
+      }
+      let lang = chooseLang();
+      const tr = (key, vars) => {
+        const text = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+        return vars ? text.replace(/\{(\w+)\}/g, (all, name) => (name in vars ? String(vars[name]) : all)) : text;
+      };
+
       const KINDS = [
-        ['all', '전체'],
-        ['layout', '레이아웃'],
-        ['mod', 'mod'],
-        ['theme', '테마'],
+        ['all', 'tabAll'],
+        ['layout', 'tabLayout'],
+        ['mod', 'tabMod'],
+        ['theme', 'tabTheme'],
       ];
-      const KIND_LABEL = { mod: 'mod', layout: '레이아웃', theme: '테마' };
-      const USE_LABEL = { exec: '프로그램 실행', fetch: '인터넷 접속', files: '파일 읽고 쓰기' };
-      const GUIDE = '~/.config/agent-hub/AGENTS.md';
-      const state = { entries: [], kind: 'all', query: '', problem: null };
+      const KIND_KEY = { mod: 'kindMod', layout: 'kindLayout', theme: 'kindTheme' };
+      const USE_KEY = { exec: 'useExec', fetch: 'useFetch', files: 'useFiles' };
+      const ADD_KEY = { mod: 'addMod', layout: 'addLayout', theme: 'addTheme' };
+      const state = { entries: [], kind: 'all', query: '', problem: null, updated: null };
 
       const el = (tag, props, ...children) => {
         const node = document.createElement(tag);
@@ -659,7 +1260,15 @@
       // 목록은 남이 쓴 글이다. 주소는 https이거나 이 사이트 옆의 그림일 때만 쓴다.
       const safeLink = (url) => (typeof url === 'string' && /^https:\/\/[^\s"'<>`\\]+$/.test(url) ? url : null);
       const safeImage = (url) => safeLink(url) || (typeof url === 'string' && /^previews\/[a-z0-9-]+\.(svg|png|jpg|webp)$/.test(url) ? url : null);
-      const promptOf = (entry) => `${GUIDE} 읽고 이 ${KIND_LABEL[entry.kind] || 'mod'} 추가해줘: ${entry.source}`;
+      const promptOf = (entry) => tr(ADD_KEY[entry.kind] || 'addMod', { url: entry.source });
+      // 언어별 제목 · 설명이 있으면 그것을, 없으면 기본(영어)을 쓴다. 글자로만 넣는다.
+      const localText = (entry, many, one) => {
+        const table = entry[many];
+        const value = table && typeof table === 'object' && Object.prototype.hasOwnProperty.call(table, lang) ? table[lang] : null;
+        return typeof value === 'string' && value.trim() ? value : entry[one];
+      };
+      const titleOf = (entry) => localText(entry, 'titles', 'title');
+      const descriptionOf = (entry) => localText(entry, 'descriptions', 'description');
 
       async function copy(text, button) {
         try {
@@ -672,11 +1281,10 @@
           document.execCommand('copy');
           area.remove();
         }
-        const before = button.textContent;
-        button.textContent = '복사됨';
+        button.textContent = tr('copied');
         button.classList.add('is-done');
         setTimeout(() => {
-          button.textContent = before;
+          button.textContent = tr('copy');
           button.classList.remove('is-done');
         }, 1400);
       }
@@ -685,27 +1293,29 @@
         const image = safeImage(entry.preview);
         const github = safeLink(entry.source);
         const recipe = safeLink(entry.recipe);
+        const included = github && github.startsWith('https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/');
         const prompt = promptOf(entry);
-        const button = el('button', { class: 'copy', type: 'button', 'aria-label': `${entry.title} 넣는 말 복사` }, '복사');
+        const title = titleOf(entry);
+        const button = el('button', { class: 'copy', type: 'button', 'aria-label': tr('copyAria', { title }) }, tr('copy'));
         button.addEventListener('click', () => copy(prompt, button));
-        const uses = (entry.uses || []).filter((u) => USE_LABEL[u]);
+        const uses = (entry.uses || []).filter((u) => USE_KEY[u]);
         return el(
           'li',
           { class: 'card' },
-          el('div', { class: 'shot' }, image ? el('img', { src: image, alt: `${entry.title} 미리보기`, loading: 'lazy', onerror: (e) => e.target.replaceWith('미리보기 없음') }) : '미리보기 없음'),
+          el('div', { class: 'shot' }, image ? el('img', { src: image, alt: tr('previewAlt', { title }), loading: 'lazy', onerror: (e) => e.target.replaceWith(tr('noPreview')) }) : tr('noPreview')),
           el(
             'div',
             { class: 'body' },
-            el('div', { class: 'head' }, el('h2', null, entry.title), el('span', { class: 'kind' }, KIND_LABEL[entry.kind] || entry.kind)),
-            el('p', { class: 'meta' }, [entry.author || '알 수 없음', entry.stars ? `★ ${entry.stars}` : null, entry.updated || null].filter(Boolean).join(' · ')),
-            el('p', { class: 'desc' }, entry.description || '설명이 없습니다.'),
-            uses.length ? el('ul', { class: 'uses', 'aria-label': '이 mod가 쓰는 것' }, uses.map((u) => el('li', null, USE_LABEL[u]))) : null,
-            el('div', { class: 'tell' }, el('p', { class: 'tell-label' }, '에이전트에게 이렇게 말하세요'), el('div', { class: 'prompt' }, el('code', null, prompt), button)),
+            el('div', { class: 'head' }, el('h2', null, title), el('span', { class: 'kind' }, KIND_KEY[entry.kind] ? tr(KIND_KEY[entry.kind]) : entry.kind)),
+            el('p', { class: 'meta' }, [tr(included ? 'included' : 'community'), entry.author || tr('unknown'), entry.stars ? `★ ${entry.stars}` : null, entry.updated || null].filter(Boolean).join(' · ')),
+            el('p', { class: 'desc' }, descriptionOf(entry) || tr('noDesc')),
+            uses.length ? el('ul', { class: 'uses', 'aria-label': tr('usesAria') }, uses.map((u) => el('li', null, tr(USE_KEY[u])))) : null,
+            el('div', { class: 'tell' }, el('p', { class: 'tell-label' }, tr('tell')), el('div', { class: 'prompt' }, el('code', null, prompt), button)),
             el(
               'div',
               { class: 'links' },
-              github ? el('a', { href: github, rel: 'noopener noreferrer', target: '_blank' }, 'GitHub에서 보기') : el('span', null, '앱에 들어 있음'),
-              recipe ? el('a', { href: recipe, rel: 'noopener noreferrer', target: '_blank' }, '설명서 읽기') : null,
+              github ? el('a', { href: github, rel: 'noopener noreferrer', target: '_blank' }, tr('github')) : el('span', null, tr('builtin')),
+              recipe ? el('a', { href: recipe, rel: 'noopener noreferrer', target: '_blank' }, tr('recipe')) : null,
             ),
           ),
         );
@@ -713,44 +1323,92 @@
 
       function draw() {
         const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = (entry) => words.every((w) => `${entry.title} ${entry.name} ${entry.author} ${entry.description}`.toLowerCase().includes(w));
+        const matches = (entry) => words.every((w) => `${entry.title} ${titleOf(entry)} ${entry.name} ${entry.author} ${entry.description} ${descriptionOf(entry)}`.toLowerCase().includes(w));
         const found = state.entries.filter(matches);
         document.getElementById('tabs').replaceChildren(
           ...KINDS.map(([key, label]) =>
             el(
               'button',
               { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(state.kind === key), onclick: () => ((state.kind = key), draw()) },
-              label,
+              tr(label),
               el('small', null, String(found.filter((e) => key === 'all' || e.kind === key).length)),
             ),
           ),
         );
         const shown = found.filter((e) => state.kind === 'all' || e.kind === state.kind);
         const grid = document.getElementById('grid');
-        if (state.problem) grid.replaceChildren(el('li', { class: 'empty' }, state.problem));
-        else if (!shown.length) grid.replaceChildren(el('li', { class: 'empty' }, state.entries.length ? '맞는 것이 없습니다. 다른 말로 찾아보세요.' : '아직 올라온 것이 없습니다.'));
+        if (state.problem) grid.replaceChildren(el('li', { class: 'empty' }, tr(state.problem)));
+        else if (!shown.length) grid.replaceChildren(el('li', { class: 'empty' }, tr(state.entries.length ? 'noMatch' : 'empty')));
         else grid.replaceChildren(...shown.map(card));
+        drawUpdated();
       }
 
-      function usable(entry) {
-        return entry && typeof entry.title === 'string' && typeof entry.name === 'string' && typeof entry.source === 'string' && KIND_LABEL[entry.kind] && /^(https:\/\/github\.com\/|builtin:)[\w./:~-]+$/.test(entry.source);
+      function drawUpdated() {
+        const box = document.getElementById('updated');
+        if (!state.updated) {
+          box.textContent = '';
+          return;
+        }
+        const raw = String(state.updated).slice(0, 10);
+        let date = raw;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+          try {
+            date = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${raw}T00:00:00Z`));
+          } catch (_) {
+            date = raw;
+          }
+        }
+        box.textContent = tr('updated', { date });
       }
 
+      // 이 파일에 적힌 글을 고른 언어로 바꾼다.
+      function applyLang() {
+        const root = document.documentElement;
+        root.lang = lang === 'zh' ? 'zh-Hans' : lang;
+        document.title = tr('title');
+        document.getElementById('product').href = 'https://bj-kim.github.io/agent-hub-releases/' + (lang === 'ko' ? 'ko/' : '') + '#demo';
+        document.querySelector('meta[name="description"]').setAttribute('content', tr('metaDesc'));
+        for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = tr(node.dataset.i18n);
+        for (const node of document.querySelectorAll('[data-i18n-html]')) node.innerHTML = tr(node.dataset.i18nHtml);
+        for (const node of document.querySelectorAll('[data-i18n-placeholder]')) node.setAttribute('placeholder', tr(node.dataset.i18nPlaceholder));
+        for (const node of document.querySelectorAll('[data-i18n-aria]')) node.setAttribute('aria-label', tr(node.dataset.i18nAria));
+        document.getElementById('lang').value = lang;
+      }
+
+      document.getElementById('lang').addEventListener('change', (e) => {
+        lang = supported(e.target.value) || 'en';
+        try {
+          localStorage.setItem('lang', lang);
+        } catch (_) {}
+        // 주소에 ?lang=이 있으면 그것도 바꿔 둔다. 그래야 다시 열어도 고른 언어로 보인다.
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.set('lang', lang);
+          history.replaceState(null, '', url);
+        }
+        applyLang();
+        draw();
+      });
       document.getElementById('search').addEventListener('input', (e) => {
         state.query = e.target.value;
         draw();
       });
       for (const button of document.querySelectorAll('[data-copy]')) button.addEventListener('click', () => copy(document.getElementById(button.dataset.copy).textContent, button));
 
+      function usable(entry) {
+        return entry && typeof entry.title === 'string' && typeof entry.name === 'string' && typeof entry.source === 'string' && KIND_KEY[entry.kind] && /^(https:\/\/github\.com\/|builtin:)[\w./:~-]+$/.test(entry.source);
+      }
+
+      applyLang();
       draw();
       fetch('registry.json', { cache: 'no-cache' })
         .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
         .then((registry) => {
           state.entries = (Array.isArray(registry.entries) ? registry.entries : []).filter(usable);
-          if (registry.updated) document.getElementById('updated').textContent = `목록을 마지막으로 만든 날: ${String(registry.updated).slice(0, 10)}`;
+          if (registry.updated) state.updated = registry.updated;
         })
         .catch(() => {
-          state.problem = '목록을 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.';
+          state.problem = 'failed';
         })
         .finally(draw);
     </script>

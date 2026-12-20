@@ -1,6 +1,22 @@
 {
-  "title": "Git 상태",
-  "description": "고른 프로젝트의 브랜치와 바뀐 파일 수를 상태 표시줄에 보여 준다.",
+  "title": "Git status",
+  "titles": {
+    "ko": "Git 상태",
+    "ja": "Git ステータス",
+    "zh": "Git 状态",
+    "es": "Estado de Git",
+    "fr": "État Git",
+    "de": "Git-Status"
+  },
+  "description": "Shows the selected project's branch and number of changed files in the status bar.",
+  "descriptions": {
+    "ko": "고른 프로젝트의 브랜치와 바뀐 파일 수를 상태 표시줄에 보여 준다.",
+    "ja": "選択中のプロジェクトのブランチと変更ファイル数をステータスバーに表示します。",
+    "zh": "在状态栏显示所选项目的分支和已更改的文件数。",
+    "es": "Muestra en la barra de estado la rama y el número de archivos cambiados del proyecto seleccionado.",
+    "fr": "Affiche dans la barre d'état la branche et le nombre de fichiers modifiés du projet sélectionné.",
+    "de": "Zeigt Branch und Anzahl geänderter Dateien des ausgewählten Projekts in der Statusleiste."
+  },
   "version": "1.0.0",
   "author": "agent-hub",
   "place": "status",

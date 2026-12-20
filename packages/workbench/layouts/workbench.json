@@ -1,6 +1,22 @@
 {
-  "title": "작업대",
-  "description": "오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두고, 가운데에 상세와 터미널을 둔다.",
+  "title": "Workbench",
+  "titles": {
+    "ko": "작업대",
+    "ja": "ワークベンチ",
+    "zh": "工作台",
+    "es": "Banco de trabajo",
+    "fr": "Établi",
+    "de": "Werkbank"
+  },
+  "description": "Keeps an agent board for all projects on the right, with details and the terminal in the middle.",
+  "descriptions": {
+    "ko": "오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두고, 가운데에 상세와 터미널을 둔다.",
+    "ja": "右側にすべてのプロジェクトのエージェント一覧を置き、中央に詳細とターミナルを配置します。",
+    "zh": "在右侧放置所有项目的代理状态，中间是详情和终端。",
+    "es": "Coloca a la derecha el panel de agentes de todos los proyectos, con los detalles y la terminal en el centro.",
+    "fr": "Place à droite le tableau des agents de tous les projets, avec les détails et le terminal au centre.",
+    "de": "Zeigt rechts die Agenten-Übersicht aller Projekte, in der Mitte Details und Terminal."
+  },
   "author": "agent-hub",
   "root": {
     "id": "root",
@@ -11,19 +27,10 @@
       {
         "id": "work",
         "type": "row",
-        "dock": true,
         "size": { "weight": 1 },
         "children": [
           { "id": "projects", "type": "block", "size": { "px": 220 }, "min": 160, "max": 420, "content": { "core": "projects" } },
-          {
-            "id": "center",
-            "type": "column",
-            "size": { "weight": 1 },
-            "children": [
-              { "id": "detail", "type": "block", "size": { "weight": 1 }, "content": { "core": "detail" } },
-              { "id": "terminal", "type": "block", "content": { "core": "terminal" } }
-            ]
-          },
+          { "id": "terminal", "type": "block", "size": { "weight": 1 }, "min": 320, "content": { "core": "terminal" } },
           { "id": "inspector", "type": "block", "content": { "core": "inspector" } },
           { "id": "board", "type": "block", "size": { "px": 280 }, "min": 200, "max": 520, "content": { "mod": "agents-board" } }
         ]

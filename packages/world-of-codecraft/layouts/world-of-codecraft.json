@@ -1,0 +1,184 @@
+{
+  "title": "World of Codecraft",
+  "titles": {
+    "ko": "월드 오브 코드크래프트",
+    "ja": "ワールド・オブ・コードクラフト",
+    "zh": "代码争霸世界",
+    "es": "World of Codecraft",
+    "fr": "World of Codecraft",
+    "de": "World of Codecraft"
+  },
+  "description": "A pixel-art fantasy village around your terminal. Projects are districts on a quest board, agents are heroes of the village, terminal tabs are quests. ctrl-shift-i switches to the immersive village.",
+  "descriptions": {
+    "ko": "터미널을 둘러싼 픽셀 그림 판타지 마을. 프로젝트는 퀘스트 게시판의 구역, 에이전트는 마을의 영웅, 터미널 탭은 퀘스트다. ctrl-shift-i로 몰입 마을로 바꾼다.",
+    "ja": "ターミナルを囲むピクセルアートのファンタジー村。プロジェクトはクエスト掲示板の地区、エージェントは村の英雄、ターミナルのタブはクエスト。ctrl-shift-i で没入モードの村に切り替えます。",
+    "zh": "环绕终端的像素风奇幻村庄。项目是任务公告板上的城区，代理是村里的英雄，终端标签页是任务。ctrl-shift-i 切换到沉浸式村庄。",
+    "es": "Una aldea fantástica en pixel art alrededor de tu terminal. Los proyectos son distritos en un tablón de misiones, los agentes son héroes de la aldea y las pestañas de la terminal son misiones. ctrl-shift-i cambia a la aldea inmersiva.",
+    "fr": "Un village fantastique en pixel art autour de votre terminal. Les projets sont des quartiers sur un tableau des quêtes, les agents sont les héros du village, les onglets du terminal sont des quêtes. ctrl-shift-i passe au village immersif.",
+    "de": "Ein Pixel-Art-Fantasydorf rund um dein Terminal. Projekte sind Viertel auf einem Questbrett, Agenten sind die Helden des Dorfs, Terminal-Tabs sind Quests. ctrl-shift-i wechselt ins immersive Dorf."
+  },
+  "author": "agent-hub (ported from kevinpardo/world-of-codecraft)",
+  "theme": "world-of-codecraft",
+  "preview": "layouts/world-of-codecraft/preview.png",
+  "style": "layouts/world-of-codecraft/style.css",
+  "titlebar": "none",
+  "traffic_lights": [16, 23],
+  "font": "JetBrains Mono",
+  "ui_font": "Alegreya Sans",
+  "terminal_padding": [10, 8],
+  "terminal_opacity": 1,
+  "divider": { "width": 0 },
+  "background": "#120c0e",
+  "keys": {
+    "ctrl-shift-i": "world-of-codecraft.mode",
+    "ctrl-shift-j": "world-of-codecraft.village",
+    "ctrl-shift-b": "layout.toggle:gauche"
+  },
+  "root": {
+    "id": "root",
+    "type": "column",
+    "children": [
+      {
+        "id": "fronton",
+        "type": "block",
+        "size": { "px": 48 },
+        "resizable": false,
+        "window_drag": true,
+        "content": { "mod": "world-of-codecraft", "props": { "role": "fronton" } }
+      },
+      { "id": "banners", "type": "block", "content": { "core": "banners" } },
+      {
+        "id": "bourg",
+        "type": "row",
+        "size": { "weight": 1 },
+        "padding": [6, 6],
+        "gap": 6,
+        "children": [
+          {
+            "id": "gauche",
+            "type": "column",
+            "size": { "px": 262 },
+            "min": 200,
+            "max": 420,
+            "gap": 6,
+            "children": [
+              {
+                "id": "tableau",
+                "type": "block",
+                "size": { "weight": 1 },
+                "background": "#1d1410",
+                "content": { "mod": "world-of-codecraft", "props": { "role": "tableau" } }
+              },
+              {
+                "id": "commande",
+                "type": "block",
+                "size": { "px": 400 },
+                "min": 240,
+                "max": 700,
+                "hidden": true,
+                "background": "#1d1410",
+                "content": { "mod": "world-of-codecraft", "props": { "role": "commande" } }
+              }
+            ]
+          },
+          {
+            "id": "droite",
+            "type": "column",
+            "size": { "weight": 1 },
+            "min": 320,
+            "gap": 6,
+            "children": [
+              {
+                "id": "place-immersion",
+                "type": "block",
+                "size": { "weight": 3 },
+                "min": 240,
+                "hidden": true,
+                "background": "#120c0e",
+                "content": { "mod": "world-of-codecraft", "props": { "role": "place", "immersion": true } }
+              },
+              {
+                "id": "arene",
+                "type": "column",
+                "size": { "weight": 2 },
+                "min": 200,
+                "children": [
+                  {
+                    "id": "cadre-haut",
+                    "type": "block",
+                    "size": { "px": 14 },
+                    "resizable": false,
+                    "content": { "mod": "world-of-codecraft", "props": { "role": "rail", "side": "top" } }
+                  },
+                  {
+                    "id": "arene-milieu",
+                    "type": "row",
+                    "size": { "weight": 1 },
+                    "children": [
+                      {
+                        "id": "cadre-gauche",
+                        "type": "block",
+                        "size": { "px": 14 },
+                        "resizable": false,
+                        "content": { "mod": "world-of-codecraft", "props": { "role": "rail", "side": "left" } }
+                      },
+                      {
+                        "id": "main",
+                        "type": "block",
+                        "size": { "weight": 1 },
+                        "padding": 6,
+                        "background": "#1a120e",
+                        "content": {
+                          "core": "terminal",
+                          "tabs": false,
+                          "pane": {
+                            "header": {
+                              "content": { "mod": "world-of-codecraft", "props": { "role": "pane" } },
+                              "height": 30,
+                              "position": "top",
+                              "reveal": "always"
+                            },
+                            "background": "terminal",
+                            "border": { "width": 2, "color": "#0b080c" },
+                            "focus": { "width": 2, "color": "#f2c25a" },
+                            "radius": 0,
+                            "gap": 6,
+                            "lone": true
+                          }
+                        }
+                      },
+                      {
+                        "id": "cadre-droite",
+                        "type": "block",
+                        "size": { "px": 14 },
+                        "resizable": false,
+                        "content": { "mod": "world-of-codecraft", "props": { "role": "rail", "side": "right" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cadre-bas",
+                    "type": "block",
+                    "size": { "px": 14 },
+                    "resizable": false,
+                    "content": { "mod": "world-of-codecraft", "props": { "role": "rail", "side": "bottom" } }
+                  }
+                ]
+              }
+            ]
+          },
+          { "id": "inspector", "type": "block", "content": { "core": "inspector" } }
+        ]
+      },
+      {
+        "id": "place",
+        "type": "block",
+        "size": { "px": 400 },
+        "min": 220,
+        "max": 640,
+        "background": "#120c0e",
+        "content": { "mod": "world-of-codecraft", "props": { "role": "place" } }
+      }
+    ]
+  }
+}

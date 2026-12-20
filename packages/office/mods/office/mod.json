@@ -1,0 +1,23 @@
+{
+  "title": "Office",
+  "titles": {
+    "ko": "사무실",
+    "ja": "オフィス",
+    "zh": "办公室",
+    "es": "Oficina",
+    "fr": "Bureau",
+    "de": "Büro"
+  },
+  "description": "A pixel-art office where each agent is a coworker: typing while it works, chatting at the water cooler when idle, waving when it needs you, cheering when it finishes. Click someone to open their terminal.",
+  "descriptions": {
+    "ko": "에이전트마다 직원 한 명인 픽셀 그림 사무실. 일할 때는 타자를 치고, 쉴 때는 정수기 앞에서 잡담하고, 사람이 필요하면 손을 흔들고, 끝내면 환호한다. 누르면 그 에이전트의 터미널이 열린다.",
+    "ja": "エージェント一人ひとりが社員になるピクセルアートのオフィス。作業中はタイピングし、待機中はウォーターサーバーで雑談し、あなたが必要なときは手を振り、終わると歓声を上げます。クリックするとそのエージェントのターミナルが開きます。",
+    "zh": "像素风办公室，每个代理都是一名同事：工作时打字，空闲时在饮水机旁闲聊，需要你时挥手，完成时欢呼。点击某人即可打开其终端。",
+    "es": "Una oficina en pixel art donde cada agente es un compañero: teclea mientras trabaja, charla junto al dispensador de agua cuando está libre, saluda cuando te necesita y celebra al terminar. Haz clic en alguien para abrir su terminal.",
+    "fr": "Un bureau en pixel art où chaque agent est un collègue : il tape quand il travaille, bavarde près de la fontaine à eau quand il est libre, fait signe quand il a besoin de vous et applaudit quand il a fini. Cliquez sur quelqu'un pour ouvrir son terminal.",
+    "de": "Ein Pixel-Art-Büro, in dem jeder Agent ein Kollege ist: tippt bei der Arbeit, plaudert am Wasserspender, wenn er frei ist, winkt, wenn er dich braucht, und jubelt, wenn er fertig ist. Klick auf jemanden öffnet sein Terminal."
+  },
+  "version": "1.0.0",
+  "author": "agent-hub (ported from DustyPolk/herdr-office)",
+  "place": "none"
+}

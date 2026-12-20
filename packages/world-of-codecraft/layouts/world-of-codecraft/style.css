@@ -1,0 +1,43 @@
+/* World of Codecraft 레이아웃: 앱 전체(문서)에 글꼴을 내놓는다.
+   ui_font의 "Alegreya Sans"가 앱의 글자에 쓰이고, mod의 머리 띠·게시판·마을도 같은 글꼴을 쓴다.
+   글꼴 파일은 mod 폴더에 있다 (SIL Open Font License 1.1, 글꼴 옆의 OFL 파일). */
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../../mods/world-of-codecraft/fonts/AlegreyaSans-Medium.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../../mods/world-of-codecraft/fonts/AlegreyaSans-Bold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../../mods/world-of-codecraft/fonts/AlegreyaSans-ExtraBold.woff2") format("woff2");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("../../mods/world-of-codecraft/fonts/Cinzel-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../../mods/world-of-codecraft/fonts/CinzelDecorative-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,8 +1,23 @@
 {
-  "title": "메모",
-  "description": "고른 프로젝트마다 메모를 적어 두는 오른쪽 칸.",
+  "title": "Notes",
+  "titles": {
+    "ko": "메모",
+    "ja": "メモ",
+    "zh": "笔记",
+    "es": "Notas",
+    "fr": "Notes",
+    "de": "Notizen"
+  },
+  "description": "A pane for keeping notes on each project. Opens as a tab next to Files and Changes.",
+  "descriptions": {
+    "ko": "고른 프로젝트마다 메모를 적어 두는 칸. 파일·변경 칸에 탭으로 들어간다.",
+    "ja": "プロジェクトごとにメモを残せるパネル。ファイル・変更パネルのタブとして開きます。",
+    "zh": "为每个项目记笔记的面板，以标签页形式出现在“文件”和“更改”旁边。",
+    "es": "Un panel para tomar notas de cada proyecto. Se abre como pestaña junto a Archivos y Cambios.",
+    "fr": "Un panneau pour prendre des notes sur chaque projet. S'ouvre en onglet à côté de Fichiers et Modifications.",
+    "de": "Ein Bereich für Notizen zu jedem Projekt. Öffnet sich als Tab neben Dateien und Änderungen."
+  },
   "version": "1.0.0",
   "author": "agent-hub",
-  "place": "right",
-  "size": 300
+  "place": "right"
 }

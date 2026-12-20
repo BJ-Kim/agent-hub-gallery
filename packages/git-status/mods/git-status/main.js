@@ -40,7 +40,18 @@ export default {
       return;
     }
     const { branch, changed } = this.info;
-    const button = h('button', { class: 'git', type: 'button', title: changed ? `바뀐 파일 ${changed}개. 눌러서 변경 보기` : '바뀐 파일 없음' }, h('span', { class: 'branch' }, branch), changed ? h('b', null, `±${changed}`) : null);
+    const title = changed
+      ? this.hub.pick({
+          en: `${changed} changed ${changed === 1 ? 'file' : 'files'}. Click to view changes`,
+          ko: `바뀐 파일 ${changed}개. 눌러서 변경 보기`,
+          ja: `変更ファイル ${changed} 件。クリックで変更を表示`,
+          zh: `${changed} 个文件已更改。点击查看更改`,
+          es: `Archivos cambiados: ${changed}. Haz clic para ver los cambios`,
+          fr: `Fichiers modifiés : ${changed}. Cliquez pour voir les modifications`,
+          de: `Geänderte Dateien: ${changed}. Klicken, um die Änderungen zu sehen`,
+        })
+      : this.hub.pick({ en: 'No changed files', ko: '바뀐 파일 없음', ja: '変更なし', zh: '没有更改', es: 'Sin cambios', fr: 'Aucune modification', de: 'Keine Änderungen' });
+    const button = h('button', { class: 'git', type: 'button', title }, h('span', { class: 'branch' }, branch), changed ? h('b', null, `±${changed}`) : null);
     button.addEventListener('click', () => this.hub.run('inspector.toggle', { tab: 'changes' }));
     this.root.replaceChildren(button);
   },

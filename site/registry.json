@@ -1,15 +1,31 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "entries": [
     {
       "id": "agent-hub/git-status",
       "kind": "mod",
       "name": "git-status",
-      "title": "Git 상태",
+      "title": "Git status",
       "author": "agent-hub",
-      "description": "고른 프로젝트의 Git 브랜치와 바뀐 파일 수를 상태 표시줄 오른쪽에 보여 준다. 누르면 변경 내용이 열린다.",
+      "description": "Shows the selected project's Git branch and the number of changed files on the right of the status bar. Click it to open the changes.",
       "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/git-status",
       "stars": 0,
+      "titles": {
+        "ko": "Git 상태",
+        "ja": "Git ステータス",
+        "zh": "Git 状态",
+        "es": "Estado de Git",
+        "fr": "État Git",
+        "de": "Git-Status"
+      },
+      "descriptions": {
+        "ko": "고른 프로젝트의 브랜치와 바뀐 파일 수를 상태 표시줄에 보여 준다.",
+        "ja": "選択中のプロジェクトのブランチと変更ファイル数をステータスバーに表示します。",
+        "zh": "在状态栏显示所选项目的分支和已更改的文件数。",
+        "es": "Muestra en la barra de estado la rama y el número de archivos cambiados del proyecto seleccionado.",
+        "fr": "Affiche dans la barre d'état la branche et le nombre de fichiers modifiés du projet sélectionné.",
+        "de": "Zeigt Branch und Anzahl geänderter Dateien des ausgewählten Projekts in der Statusleiste."
+      },
       "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/git-status/preview.svg",
       "uses": [
         "exec"
@@ -23,11 +39,27 @@
       "id": "agent-hub/harbor",
       "kind": "theme",
       "name": "harbor",
-      "title": "항구",
+      "title": "Harbor",
       "author": "agent-hub",
-      "description": "푸른빛이 도는 차분한 어두운 테마다. 앱과 터미널의 색을 함께 바꾼다.",
+      "description": "A calm dark theme with a blue tint. It changes the colors of both the app and the terminal.",
       "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/harbor",
       "stars": 0,
+      "titles": {
+        "ko": "항구",
+        "ja": "ハーバー",
+        "zh": "港湾",
+        "es": "Puerto",
+        "fr": "Port",
+        "de": "Hafen"
+      },
+      "descriptions": {
+        "ko": "푸른 기운이 도는 차분한 어두운 테마. 앱과 터미널의 색을 함께 바꿉니다.",
+        "ja": "青みがかった落ち着いたダークテーマ。アプリとターミナルの色をまとめて変えます。",
+        "zh": "带蓝色调的沉稳深色主题，同时改变应用和终端的颜色。",
+        "es": "Un tema oscuro y sereno con un toque azul. Cambia los colores de la app y de la terminal.",
+        "fr": "Un thème sombre et apaisant aux reflets bleus. Il change les couleurs de l'app et du terminal.",
+        "de": "Ein ruhiges dunkles Theme mit blauem Schimmer. Es ändert die Farben von App und Terminal."
+      },
       "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/harbor/preview.svg",
       "contents": [
         "themes/harbor.json"
@@ -38,11 +70,27 @@
       "id": "agent-hub/notes",
       "kind": "mod",
       "name": "notes",
-      "title": "프로젝트 메모",
+      "title": "Notes",
       "author": "agent-hub",
-      "description": "오른쪽에 메모 칸을 둔다. 고른 프로젝트마다 따로 적히고, 쓰는 대로 저장된다.",
+      "description": "Adds a Notes tab to the Files / Changes pane on the right. Each project gets its own notes, saved as you type.",
       "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/notes",
       "stars": 0,
+      "titles": {
+        "ko": "메모",
+        "ja": "メモ",
+        "zh": "笔记",
+        "es": "Notas",
+        "fr": "Notes",
+        "de": "Notizen"
+      },
+      "descriptions": {
+        "ko": "고른 프로젝트마다 메모를 적어 두는 칸. 파일·변경 칸에 탭으로 들어간다.",
+        "ja": "プロジェクトごとにメモを残せるパネル。ファイル・変更パネルのタブとして開きます。",
+        "zh": "为每个项目记笔记的面板，以标签页形式出现在“文件”和“更改”旁边。",
+        "es": "Un panel para tomar notas de cada proyecto. Se abre como pestaña junto a Archivos y Cambios.",
+        "fr": "Un panneau pour prendre des notes sur chaque projet. S'ouvre en onglet à côté de Fichiers et Modifications.",
+        "de": "Ein Bereich für Notizen zu jedem Projekt. Öffnet sich als Tab neben Dateien und Änderungen."
+      },
       "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/notes/preview.svg",
       "contents": [
         "mods/notes"
@@ -50,14 +98,62 @@
       "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/notes/RECIPE.md"
     },
     {
+      "id": "agent-hub/office",
+      "kind": "layout",
+      "name": "office",
+      "title": "Office",
+      "author": "agent-hub",
+      "description": "A cozy pixel-art office above your terminal where every agent is a little coworker. Working agents type at their desks, idle ones chat at the water cooler and nap on the couch, agents that need you wave for help, and finished ones cheer in confetti until you look. Click anyone to open their terminal.",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/office",
+      "stars": 0,
+      "titles": {
+        "ko": "사무실",
+        "ja": "オフィス",
+        "zh": "办公室",
+        "es": "Oficina",
+        "fr": "Bureau",
+        "de": "Büro"
+      },
+      "descriptions": {
+        "ko": "터미널 위 작은 사무실에서 에이전트들이 픽셀 그림 직원으로 일한다.",
+        "ja": "ターミナルの上の小さなオフィスで、エージェントがピクセルアートの社員として働きます。",
+        "zh": "在终端上方的小办公室里，你的代理化身像素风同事工作。",
+        "es": "Tus agentes trabajan como compañeros en pixel art en una pequeña oficina sobre la terminal.",
+        "fr": "Vos agents travaillent comme des collègues en pixel art dans un petit bureau au-dessus du terminal.",
+        "de": "Deine Agenten arbeiten als Pixel-Art-Kollegen in einem kleinen Büro über dem Terminal."
+      },
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/office/preview.png",
+      "contents": [
+        "mods/office",
+        "layouts/office.json"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/office/RECIPE.md"
+    },
+    {
       "id": "agent-hub/pomodoro",
       "kind": "mod",
       "name": "pomodoro",
-      "title": "뽀모도로",
+      "title": "Pomodoro",
       "author": "agent-hub",
-      "description": "상태 표시줄 오른쪽에 25분 타이머를 둔다. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.",
+      "description": "Puts a 25-minute timer on the right of the status bar. Click it to start; when it ends, it moves on to a 5-minute break.",
       "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/pomodoro",
       "stars": 0,
+      "titles": {
+        "ko": "뽀모도로",
+        "ja": "ポモドーロ",
+        "zh": "番茄钟",
+        "es": "Pomodoro",
+        "fr": "Pomodoro",
+        "de": "Pomodoro"
+      },
+      "descriptions": {
+        "ko": "상태 표시줄의 25분 타이머. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.",
+        "ja": "ステータスバーの25分タイマー。クリックで開始し、終わると5分の休憩に移ります。",
+        "zh": "状态栏中的 25 分钟计时器。点击开始，结束后进入 5 分钟休息。",
+        "es": "Temporizador de 25 minutos en la barra de estado. Haz clic para empezar; al terminar, empieza un descanso de 5 minutos.",
+        "fr": "Minuteur de 25 minutes dans la barre d'état. Cliquez pour démarrer ; à la fin, une pause de 5 minutes commence.",
+        "de": "25-Minuten-Timer in der Statusleiste. Klicken zum Starten; danach folgt eine 5-minütige Pause."
+      },
       "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/pomodoro/preview.svg",
       "contents": [
         "mods/pomodoro"
@@ -68,17 +164,66 @@
       "id": "agent-hub/workbench",
       "kind": "layout",
       "name": "workbench",
-      "title": "작업대",
+      "title": "Workbench",
       "author": "agent-hub",
-      "description": "오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두는 레이아웃이다. 여러 프로젝트를 한꺼번에 돌릴 때 누가 일하고 있는지 한눈에 보인다.",
+      "description": "A layout that keeps an agent board for every project on the right. When you run many projects at once, you can see at a glance who is working.",
       "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/workbench",
       "stars": 0,
+      "titles": {
+        "ko": "작업대",
+        "ja": "ワークベンチ",
+        "zh": "工作台",
+        "es": "Banco de trabajo",
+        "fr": "Établi",
+        "de": "Werkbank"
+      },
+      "descriptions": {
+        "ko": "오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두고, 가운데에 상세와 터미널을 둔다.",
+        "ja": "右側にすべてのプロジェクトのエージェント一覧を置き、中央に詳細とターミナルを配置します。",
+        "zh": "在右侧放置所有项目的代理状态，中间是详情和终端。",
+        "es": "Coloca a la derecha el panel de agentes de todos los proyectos, con los detalles y la terminal en el centro.",
+        "fr": "Place à droite le tableau des agents de tous les projets, avec les détails et le terminal au centre.",
+        "de": "Zeigt rechts die Agenten-Übersicht aller Projekte, in der Mitte Details und Terminal."
+      },
       "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/workbench/preview.svg",
       "contents": [
         "mods/agents-board",
         "layouts/workbench.json"
       ],
       "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/workbench/RECIPE.md"
+    },
+    {
+      "id": "agent-hub/world-of-codecraft",
+      "kind": "layout",
+      "name": "world-of-codecraft",
+      "title": "World of Codecraft",
+      "author": "agent-hub",
+      "description": "A whole-window layout that turns Agent Hub into Valbrume, a fantasy village drawn in isometric pixel art around one big terminal. Every agent is a hero: it works at its class's building, rests by the campfire, flashes a \"!\" when it needs you and shows a golden \"?\" when a quest is done. Projects are districts, tabs are quests, and the header counts your usage like gold and wood. Click a hero to ope",
+      "source": "https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/world-of-codecraft",
+      "stars": 0,
+      "titles": {
+        "ko": "월드 오브 코드크래프트",
+        "ja": "ワールド・オブ・コードクラフト",
+        "zh": "代码争霸世界",
+        "es": "World of Codecraft",
+        "fr": "World of Codecraft",
+        "de": "World of Codecraft"
+      },
+      "descriptions": {
+        "ko": "터미널을 둘러싼 픽셀 그림 판타지 마을. 프로젝트는 퀘스트 게시판의 구역, 에이전트는 마을의 영웅, 터미널 탭은 퀘스트다. ctrl-shift-i로 몰입 마을로 바꾼다.",
+        "ja": "ターミナルを囲むピクセルアートのファンタジー村。プロジェクトはクエスト掲示板の地区、エージェントは村の英雄、ターミナルのタブはクエスト。ctrl-shift-i で没入モードの村に切り替えます。",
+        "zh": "环绕终端的像素风奇幻村庄。项目是任务公告板上的城区，代理是村里的英雄，终端标签页是任务。ctrl-shift-i 切换到沉浸式村庄。",
+        "es": "Una aldea fantástica en pixel art alrededor de tu terminal. Los proyectos son distritos en un tablón de misiones, los agentes son héroes de la aldea y las pestañas de la terminal son misiones. ctrl-shift-i cambia a la aldea inmersiva.",
+        "fr": "Un village fantastique en pixel art autour de votre terminal. Les projets sont des quartiers sur un tableau des quêtes, les agents sont les héros du village, les onglets du terminal sont des quêtes. ctrl-shift-i passe au village immersif.",
+        "de": "Ein Pixel-Art-Fantasydorf rund um dein Terminal. Projekte sind Viertel auf einem Questbrett, Agenten sind die Helden des Dorfs, Terminal-Tabs sind Quests. ctrl-shift-i wechselt ins immersive Dorf."
+      },
+      "preview": "https://raw.githubusercontent.com/BJ-Kim/agent-hub-gallery/main/packages/world-of-codecraft/preview.png",
+      "contents": [
+        "mods/world-of-codecraft",
+        "themes/world-of-codecraft.json",
+        "layouts/world-of-codecraft.json"
+      ],
+      "recipe": "https://github.com/BJ-Kim/agent-hub-gallery/blob/main/packages/world-of-codecraft/RECIPE.md"
     }
   ]
 }

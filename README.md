@@ -1,134 +1,141 @@
-# Agent Hub 갤러리
+# Agent Hub Gallery
 
-Agent Hub의 화면을 바꾸는 것들을 나누는 곳입니다: **레이아웃**(칸 배치) · **mod**(화면에 붙는 작은 기능) · **테마**(색).
+[Try Agent Hub in a browser](https://bj-kim.github.io/agent-hub-releases/#demo) · [Download for Mac (Apple Silicon)](https://github.com/BJ-Kim/agent-hub-releases/releases/latest/download/Agent-Hub_aarch64.dmg) · [한국어 시작 가이드](https://bj-kim.github.io/agent-hub-releases/ko/#start)
 
-**사이트: https://bj-kim.github.io/agent-hub-gallery/**
+A place to share things that change how Agent Hub looks: **layouts** (how panes are arranged), **mods** (small features added to the screen) and **themes** (colors).
 
-넣는 것도, 만드는 것도, 올리는 것도 에이전트(Claude Code, Codex 등)에게 한 줄로 말하면 됩니다.
-앱이 설정 폴더에 설명서(`AGENTS.md`)를 깔아 두고, 에이전트가 그것을 읽고 일합니다.
+**Site: https://bj-kim.github.io/agent-hub-gallery/**
 
-## 남이 만든 것 넣기
+Adding, making and sharing all take one line to your agent (Claude Code, Codex, and so on).
+The app puts a guide (`AGENTS.md`) in its settings folder, and the agent reads it to do the work.
 
-1. [사이트](https://bj-kim.github.io/agent-hub-gallery/)나 앱의 **꾸미기 › 갤러리**에서 고릅니다.
-2. 카드의 한 줄을 복사합니다. 이렇게 생겼습니다:
+## Add something someone else made
 
-   ```
-   ~/.config/agent-hub/AGENTS.md 읽고 이 mod 추가해줘: https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/pomodoro
-   ```
-3. 에이전트에게 붙여 넣습니다. 앱은 켜 둔 채로 둡니다.
-
-에이전트가 코드를 읽어 보고, 프로그램 실행 · 인터넷 접속 · 파일 접근이 있으면 먼저 알려 준 뒤 넣습니다.
-넣은 것은 앱에 바로 나타나고, **꾸미기** 창에서 끄거나 지울 수 있습니다.
-
-## 직접 만들기
-
-코드를 몰라도 됩니다. 원하는 것을 말로 설명하면 됩니다. 앞부분은 그대로 두고 뒷부분만 바꾸세요.
-
-```
-~/.config/agent-hub/AGENTS.md 읽고 오른쪽에 오늘 한 일을 적는 메모 mod를 만들어줘
-~/.config/agent-hub/AGENTS.md 읽고 터미널을 크게, 프로젝트 목록은 좁게 보는 레이아웃을 만들어서 적용해줘
-~/.config/agent-hub/AGENTS.md 읽고 지금 쓰는 터미널 색에 맞춘 테마를 만들어서 적용해줘
-```
-
-- mod는 화면의 왼쪽 · 오른쪽 · 위 · 아래 칸, 아래 상태 표시줄, 또는 따로 뜨는 창에 섭니다. 프로젝트와 에이전트의 상태를 읽고,
-  값을 저장하고, 알림을 띄우고, 명령 팔레트에 명령과 단축키를 더할 수 있습니다.
-- 마음에 안 들면 그대로 말하면 됩니다 ("글자를 더 크게", "왼쪽으로 옮겨줘", "지워줘"). 파일이 바뀌면 앱이 바로 다시 띄웁니다.
-- 만든 것은 설정 폴더(`~/.config/agent-hub/`)에 파일로 있습니다. 앱의 **꾸미기** 창에 내 컴퓨터에 맞는 한 줄이 적혀 있습니다.
-
-이 저장소의 [`packages/`](packages)에 있는 것들이 본보기입니다. 어떻게 생겼는지 보려면 하나 열어 보세요.
-
-## 내가 만든 것 갤러리에 올리기
-
-신청하는 곳도, 기다릴 심사도 없습니다. **공개 GitHub 저장소에 올리고 주제(topic)를 달면** 갤러리가 찾아서 싣습니다.
-
-가장 쉬운 길은 에이전트에게 맡기는 것입니다. 나눌 수 있는 모양으로 꾸리고, 올려도 되는지 물어본 뒤 올려 줍니다.
-
-```
-~/.config/agent-hub/AGENTS.md 읽고 내 notes mod를 갤러리에 올려줘
-```
-
-손으로 하려면:
-
-1. 폴더를 하나 만들고 설정 폴더와 같은 모양으로 넣습니다.
+1. Pick one on the [site](https://bj-kim.github.io/agent-hub-gallery/) or in the app under **Customize › Gallery**.
+2. Copy the line on its card. It looks like this:
 
    ```
-   <이름>/
-   ├── RECIPE.md            설명서
-   ├── preview.png          화면 그림 (16:9, 1280×720 권장. svg·jpg도 됩니다)
-   ├── mods/<이름>/         mod.json, main.js, style.css
-   ├── layouts/<이름>.json  레이아웃을 나눌 때 (그 레이아웃이 쓰는 mod도 mods/에 함께)
-   └── themes/<이름>.json   테마를 나눌 때
+   Read ~/.config/agent-hub/AGENTS.md and add this mod: https://github.com/BJ-Kim/agent-hub-gallery/tree/main/packages/pomodoro
    ```
-2. `RECIPE.md`는 이 차례로 씁니다. 넣는 쪽의 에이전트가 이 글을 읽고 판단합니다.
+3. Paste it to your agent. Keep the app running.
+
+The agent reads the code first and tells you if it runs programs, connects to the internet or touches files, then adds it.
+What you add shows up in the app right away, and you can turn it off or remove it in the **Customize** window.
+
+## Make your own
+
+No coding needed. Describe what you want in plain words. Keep the first part and change only the rest.
+
+```
+Read ~/.config/agent-hub/AGENTS.md and make a notes mod on the right where I can write down what I did today
+Read ~/.config/agent-hub/AGENTS.md and make and apply a layout with a big terminal and a narrow project list
+Read ~/.config/agent-hub/AGENTS.md and make and apply a theme that matches my current terminal colors
+```
+
+- A mod sits in the left, right, top or bottom pane, in the status bar at the bottom, or in its own floating window. It can read the
+  state of projects and agents, save values, show notifications, and add commands and shortcuts to the command palette.
+- If you don't like something, just say so ("make the text bigger", "move it to the left", "remove it"). When the files change, the app reloads it right away.
+- What you make lives as files in the settings folder (`~/.config/agent-hub/`). The app's **Customize** window shows the line that fits your computer.
+
+The packages in [`packages/`](packages) in this repository are examples. Open one to see what it looks like.
+
+## Share what you made in the gallery
+
+No sign-up and no review queue. **Push it to a public GitHub repository and add a topic**, and the gallery finds it and lists it.
+
+The easiest way is to let your agent do it. It packages your work so it can be shared, asks whether it's OK to publish, then publishes it.
+
+```
+Read ~/.config/agent-hub/AGENTS.md and publish my notes mod to the gallery
+```
+
+To do it by hand:
+
+1. Make a folder laid out like the settings folder.
+
+   ```
+   <name>/
+   ├── RECIPE.md            the guide
+   ├── preview.png          a screenshot (16:9, 1280×720 recommended; svg and jpg also work)
+   ├── mods/<name>/         mod.json, main.js, style.css
+   ├── layouts/<name>.json  when sharing a layout (put the mods it uses in mods/ too)
+   └── themes/<name>.json   when sharing a theme
+   ```
+2. Write `RECIPE.md` in this order. The agent on the installing side reads it to decide.
 
    ```markdown
-   # 제목
+   # Title
 
-   ![미리보기](preview.png)
+   ![Preview](preview.png)
 
-   한두 문장으로 무엇인지. (갤러리 목록에 이 문단이 나옵니다)
+   One or two sentences on what it is. (This paragraph appears in the gallery list.)
 
-   ## 보이는 것
-   ## 움직이는 방식
-   ## 들어 있는 것
-   ## 조심할 것        (프로그램 실행 · 인터넷 접속 · 파일. 없으면 없다고)
-   ## 다 됐는지 보는 법
+   ## What you see
+   ## How it behaves
+   ## What's inside
+   ## Be careful        (running programs, internet access, files; say so if there are none)
+   ## How to check it worked
    ```
-3. GitHub에 **공개(Public)** 저장소로 올립니다.
-4. 저장소 첫 화면 오른쪽 "About" 옆의 톱니바퀴를 눌러 Topics에 맞는 주제를 적습니다.
-   mod는 `agent-hub-mod`, 레이아웃은 `agent-hub-layout`, 테마는 `agent-hub-theme`. **주제가 없으면 갤러리가 찾지 못합니다.**
+3. Push it to GitHub as a **public** repository.
+4. On the repository's main page, click the gear next to "About" on the right and add the matching topic under Topics:
+   `agent-hub-mod` for a mod, `agent-hub-layout` for a layout, `agent-hub-theme` for a theme. **Without a topic, the gallery can't find it.**
 
-알아 둘 것:
+Good to know:
 
-- **올린 즉시 나눌 수 있습니다.** 목록에 실리기를 기다릴 필요 없이 이 한 줄을 건네면 됩니다:
-  `~/.config/agent-hub/AGENTS.md 읽고 이 mod 추가해줘: https://github.com/<내 계정>/<저장소>`
-- **목록에는 하루 안에 나타납니다.** 목록은 하루에 한 번 다시 만듭니다. 마지막으로 만든 날짜는 사이트 맨 아래에 있습니다.
-- **고치거나 내리기.** 고친 것을 저장소에 다시 올리면 다음에 목록을 만들 때 바뀝니다. 내리려면 주제를 떼거나 저장소를 비공개로 바꿉니다.
-- **올리기 전에** 토큰 · 비밀번호 · 내 이름 · 컴퓨터의 경로가 들어 있지 않은지 보세요. 올리면 누구나 봅니다.
-- 저장소 하나에 꾸러미를 여럿 둘 수도 있습니다. 폴더마다 위의 모양으로 두면 `RECIPE.md`가 있는 폴더가 하나씩 실립니다 (이 저장소가 그렇게 생겼습니다).
+- **You can share it right away.** No need to wait for the list; just hand over this line:
+  `Read ~/.config/agent-hub/AGENTS.md and add this mod: https://github.com/<your-account>/<repo>`
+- **It appears in the list within a day.** The list is rebuilt once a day. The date of the last build is at the bottom of the site.
+- **Updating or removing.** Push your changes to the repository and they show up the next time the list is built. To remove it, take off the topic or make the repository private.
+- **Before you publish**, check that there are no tokens, passwords, your name, or paths from your computer. Once published, anyone can see it.
+- One repository can hold several packages. Lay out each folder as above, and every folder with a `RECIPE.md` is listed (this repository works that way).
 
-## 믿고 쓰기 전에
+## Before you trust it
 
-**mod는 믿는 코드입니다.** 앱 안에서 그대로 실행되고, 적어 둔 경우 프로그램을 실행하거나 인터넷에 접속할 수 있습니다.
-**이 목록은 아무도 검토하지 않습니다.** 목록에는 mod가 쓰겠다고 적은 힘(프로그램 실행 · 인터넷 접속 · 파일)을 함께 싣고,
-넣을지는 넣는 사람과 그 에이전트가 코드를 읽고 정합니다. 적지 않은 힘은 앱이 막습니다.
+**A mod is code you trust.** It runs as-is inside the app and, if it declares so, can run programs or connect to the internet.
+**Nobody reviews this list.** The list shows the powers each mod declares (running programs, internet access, files), and
+whoever installs it decides, with their agent, after reading the code. The app blocks any power that is not declared.
 
-앱도 목록을 그대로 믿지 않습니다: https로만 받고, GitHub를 가리키는 항목만 남기고, 넣을 때는 받은 것을 다시 검사합니다.
+The app doesn't blindly trust the list either: it downloads over https only, keeps only entries that point to GitHub, and checks what it downloaded again when installing.
 
-## 갤러리를 관리하는 사람에게
+## For gallery maintainers
 
 ```
-packages/<이름>/         앱에 함께 들어가는 꾸러미 (위와 같은 모양)
-site/                    갤러리 사이트 (index.html 하나, registry.json, previews/)
-tools/build_registry.py  목록(registry.json)을 만드는 도구. 이 저장소의 꾸러미 + 주제가 달린 남의 저장소
-tools/publish.sh         이 폴더를 공개 저장소로 내보내는 도구
-deploy/gallery.yml       목록을 날마다 저절로 다시 만드는 작업 (GitHub Actions)
+packages/<name>/         packages that ship with the app (same layout as above)
+site/                    the gallery site (a single index.html, registry.json, previews/)
+tools/build_registry.py  builds the list (registry.json): this repository's packages + other repositories with the topics
+tools/publish.sh         exports this folder to the public repository
+deploy/gallery.yml       rebuilds the list automatically every day (GitHub Actions)
 ```
 
-이 폴더는 Agent Hub 저장소의 `gallery/`에서 관리하고, 공개 저장소에는 이 폴더만 올립니다. 앱의 소스와 커밋 기록은 올라가지 않습니다.
+This folder is maintained as `gallery/` in the Agent Hub repository, and only this folder goes to the public repository. The app's source and commit history are not published.
 
 ```sh
-uv run gallery/tools/build_registry.py                # 이 컴퓨터에서 목록 만들기 (꾸러미는 builtin:을 가리킨다)
-python3 -m http.server -d gallery/site 8765           # 사이트를 띄워 보기: http://localhost:8765
-cargo test -p hub-mods                                # 꾸러미가 모두 검사를 통과하는지
-gallery/tools/publish.sh BJ-Kim/agent-hub-gallery     # 공개 저장소에 올리기
+uv run gallery/tools/build_registry.py                # build the list on this computer (packages point to builtin:)
+python3 -m http.server -d gallery/site 8765           # preview the site: http://localhost:8765
+cargo test -p hub-mods                                # check that every package passes the checks
+gallery/tools/publish.sh BJ-Kim/agent-hub-gallery     # publish to the public repository
 ```
 
-`publish.sh`는 `main` 브랜치에 이 폴더와 같은 모양을, `gh-pages` 브랜치에 `site/`의 내용을 올립니다. GitHub Pages가
-`gh-pages`를 사이트로 보여 줍니다.
+`publish.sh` pushes a copy of this folder to the `main` branch and the contents of `site/` to the `gh-pages` branch. GitHub Pages
+serves `gh-pages` as the site.
 
-**목록은 날마다 저절로 다시 만듭니다.** `deploy/gallery.yml`(공개 저장소에서는 `.github/workflows/gallery.yml`)이 하루에 한 번
-(03:17 UTC), 그리고 `main`이 바뀔 때마다 목록을 다시 만들어 `gh-pages`에 올립니다. 남이 주제를 달아 올린 꾸러미는 이때 실립니다.
-기다리지 않고 바로 돌리려면 `gh workflow run gallery.yml -R BJ-Kim/agent-hub-gallery`.
-GitHub는 작업 파일을 올릴 때 권한을 따로 요구합니다 (`gh auth refresh -h github.com -s workflow`). 그 권한이 없는 컴퓨터에서
-`publish.sh`를 돌리면 작업 파일은 건드리지 않고 나머지만 올립니다.
+The site is in English and can also be shown in Korean, Japanese, Chinese, Spanish, French and German: `?lang=ko` in the URL,
+the language picker at the top, or the visitor's browser language. Packages can carry translated names and descriptions in the
+`titles` / `descriptions` maps of their main file (layout JSON or `mod.json`; themes take `titles` only), and `build_registry.py`
+copies them into the list.
 
-앱이 받는 목록의 주소는 `https://bj-kim.github.io/agent-hub-gallery/registry.json`입니다. 쓰는 사람은 설정 폴더의 `ui.json`에
-`"gallery": "<주소>"`를 적어 다른 목록으로 바꾸거나 `"gallery": "off"`로 끌 수 있습니다.
+**The list is rebuilt automatically every day.** `deploy/gallery.yml` (`.github/workflows/gallery.yml` in the public repository) rebuilds
+the list once a day (03:17 UTC) and whenever `main` changes, and pushes it to `gh-pages`. Packages that others published with a topic are added then.
+To run it right away: `gh workflow run gallery.yml -R BJ-Kim/agent-hub-gallery`.
+GitHub requires a separate permission to push workflow files (`gh auth refresh -h github.com -s workflow`). On a computer without that
+permission, `publish.sh` leaves the workflow file alone and publishes the rest.
 
-처음 한 번 한 일 (다른 곳에 새로 올릴 때 참고):
+The app fetches the list from `https://bj-kim.github.io/agent-hub-gallery/registry.json`. Users can switch to another list by writing
+`"gallery": "<url>"` in `ui.json` in the settings folder, or turn it off with `"gallery": "off"`.
+
+What was done once at the start (for reference when publishing somewhere new):
 
 ```sh
-gh repo create <주인>/<저장소> --public
-gallery/tools/publish.sh <주인>/<저장소>      # gh-pages 브랜치가 올라가면 GitHub가 Pages를 켠다
+gh repo create <owner>/<repo> --public
+gallery/tools/publish.sh <owner>/<repo>      # GitHub turns on Pages once the gh-pages branch is pushed
 ```

@@ -1,0 +1,351 @@
+/* 사무실 장면. 픽셀 그림의 색은 그림의 일부라서 고정했다.
+   앱의 겉모습에 속하는 것(생각 구름, 초점 테두리)만 테마 색을 따른다. */
+
+.office {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f8ecdb;
+  font-family: var(--mono, ui-monospace, monospace);
+  line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: strict;
+}
+
+/* 방이 칸보다 넓으면 옆으로 넘겨 본다. */
+.office.is-wide {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage * {
+  pointer-events: none;
+}
+
+.a {
+  position: absolute;
+}
+
+.rel {
+  position: relative;
+}
+
+.fill {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.px {
+  display: block;
+  max-width: none;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  -webkit-user-drag: none;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.col-c {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.clip-box {
+  overflow: hidden;
+}
+
+.clip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 누르면 그 에이전트의 터미널이 열리는 곳 */
+.stage .hit {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.walker {
+  will-change: left, top;
+}
+
+/* ───── 움직임: dom.js의 loop()가 --f(부터) --t(까지) --d(시간) --e(빠르기) --w(늦춤)를 준다 ───── */
+
+.lp-fade {
+  animation: lp-fade var(--d) var(--e, ease-in-out) var(--w, 0ms) infinite alternate;
+}
+.lp-bob {
+  animation: lp-bob var(--d) var(--e, ease-in-out) var(--w, 0ms) infinite alternate;
+}
+.lp-sway {
+  animation: lp-sway var(--d) var(--e, ease-in-out) var(--w, 0ms) infinite alternate;
+}
+.lp-grow {
+  animation: lp-grow var(--d) var(--e, ease-in-out) var(--w, 0ms) infinite alternate;
+}
+.lp-fall {
+  animation: lp-fall var(--d) var(--e, linear) var(--w, 0ms) infinite;
+}
+
+@keyframes lp-fade {
+  from { opacity: var(--f); }
+  to { opacity: var(--t); }
+}
+@keyframes lp-bob {
+  from { transform: translateY(var(--f)); }
+  to { transform: translateY(var(--t)); }
+}
+@keyframes lp-sway {
+  from { transform: translateX(var(--f)); }
+  to { transform: translateX(var(--t)); }
+}
+@keyframes lp-grow {
+  from { width: var(--f); }
+  to { width: var(--t); }
+}
+@keyframes lp-fall {
+  from { top: var(--f); }
+  to { top: var(--t); }
+}
+
+/* 움직임 줄이기: 제자리에 멈춰 둔다 (늦춤이 저마다 달라서 흩어진 채로 선다). */
+@media (prefers-reduced-motion: reduce) {
+  .lp-fade, .lp-bob, .lp-sway, .lp-grow, .lp-fall {
+    animation-play-state: paused;
+  }
+  .walker {
+    transition: none !important;
+  }
+}
+
+/* ───── 벽의 것들 ───── */
+
+.plate-brass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 3px;
+  background: #f6d98a;
+  border: 1px solid #d9b45a;
+  color: #6b4a1e;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 3px solid #c9d3e6;
+  border-radius: 8px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.board-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.board-row > :first-child {
+  flex: 0 1 auto;
+}
+
+.sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px;
+  border: 3px solid #e9b949;
+  border-radius: 10px;
+  background: #ffe58a;
+  color: #7a5a16;
+  text-align: center;
+}
+
+.sign-text {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+.sign-num {
+  padding: 0 9px;
+  border-radius: 6px;
+  background: #4a3f5c;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.exit {
+  border: 2px solid #e9fff0;
+  border-radius: 5px;
+  background: #4fb477;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+/* ───── 책상 ───── */
+
+.sticky {
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  overflow: hidden;
+  border: 1px solid #ecd36a;
+  border-radius: 2px;
+  background: #fff3a8;
+  color: #6b5a1e;
+  font-size: 7px;
+}
+
+.ding {
+  color: #d99a1e;
+  font-size: 10px;
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 16px;
+  margin: 0;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 8px;
+  background: #5b4a5e99;
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.plate.is-focused {
+  background: #fff6dd;
+  color: #5b4a5e;
+}
+
+.plate:focus-visible {
+  outline: 2px solid var(--accent-ring, var(--accent, #6aa9f0));
+  outline-offset: 1px;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tile {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* ───── 사람 ───── */
+
+.bubble {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  border: 1px solid #5b4a5e;
+  border-radius: 8px;
+  background: #fffdf7;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.empty-sign {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #5b4a5ee6;
+  color: #fffaf0;
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* 생각 구름: 앱의 테마 색을 따른다. */
+.thought {
+  max-width: 260px;
+}
+
+.thought-cloud {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 260px;
+  padding: 5px 9px 6px;
+  border: 1px solid var(--line-strong, #5b4a5e);
+  border-radius: 12px;
+  background: var(--panel, #ffffff);
+  color: var(--text, #5b4a5e);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 11px;
+  line-height: 1.3;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+
+.thought-name {
+  font-weight: 650;
+}
+
+.thought-meta {
+  color: var(--text-2, #6b6070);
+}
+
+.thought-doing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.thought-hint {
+  color: var(--text-3, #8b8090);
+  font-size: 10px;
+}
+
+.thought-puff {
+  position: absolute;
+  border: 1px solid var(--line-strong, #5b4a5e);
+  border-radius: 50%;
+  background: var(--panel, #ffffff);
+}

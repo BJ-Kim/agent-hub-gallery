@@ -1,30 +1,30 @@
-# Git 상태
+# Git status
 
-![상태 표시줄의 브랜치 이름](preview.svg)
+![Branch name in the status bar](preview.svg)
 
-고른 프로젝트의 Git 브랜치와 바뀐 파일 수를 상태 표시줄 오른쪽에 보여 준다. 누르면 변경 내용이 열린다.
+Shows the selected project's Git branch and the number of changed files on the right of the status bar. Click it to open the changes.
 
-## 보이는 것
+## What you see
 
-- 상태 표시줄 오른쪽에 브랜치 이름(`main`)과, 바뀐 파일이 있으면 `±3` 같은 수.
-- Git 저장소가 아닌 프로젝트를 고르면 아무것도 보이지 않는다.
+- On the right of the status bar: the branch name (`main`) and, if files have changed, a count like `±3`.
+- Nothing is shown when the selected project is not a Git repository.
 
-## 움직이는 방식
+## How it behaves
 
-- 프로젝트를 고를 때, 창으로 돌아올 때, 그리고 15초마다 다시 읽는다.
-- 누르면 오른쪽의 "변경" 패널이 열린다.
+- It reads again when you select a project, when you come back to the window, and every 15 seconds.
+- Clicking it opens the "Changes" panel on the right.
 
-## 들어 있는 것
+## What's inside
 
-- `mods/git-status/` — 상태 표시줄 항목 (`mod.json`, `main.js`, `style.css`)
+- `mods/git-status/` — the status bar item (`mod.json`, `main.js`, `style.css`)
 
-## 조심할 것
+## Be careful
 
-- **프로그램을 실행한다.** 고른 프로젝트 폴더에서 `git status --porcelain=v1 --branch`를 실행한다. 그래서 `mod.json`의 `"uses"`에 `"exec"`가 있다.
-- 인터넷에 접속하지 않고, 파일을 쓰지 않는다.
-- `git`이 `PATH`에 있어야 한다.
+- **It runs a program.** It runs `git status --porcelain=v1 --branch` in the selected project folder. That is why `"uses"` in `mod.json` lists `"exec"`.
+- It does not connect to the internet and does not write files.
+- `git` must be on your `PATH`.
 
-## 다 됐는지 보는 법
+## How to check it worked
 
-- `agent-hub ui check mods/git-status`가 문제없다고 한다 (쓰는 것: 프로그램 실행).
-- Git 저장소인 프로젝트를 고르면 상태 표시줄에 브랜치 이름이 보인다.
+- `agent-hub ui check mods/git-status` reports no problems (uses: running programs).
+- Selecting a project that is a Git repository shows the branch name in the status bar.

@@ -1,5 +1,22 @@
 {
-  "title": "항구",
+  "title": "Harbor",
+  "titles": {
+    "ko": "항구",
+    "ja": "ハーバー",
+    "zh": "港湾",
+    "es": "Puerto",
+    "fr": "Port",
+    "de": "Hafen"
+  },
+  "description": "A calm dark theme with a blue tint. It changes the colors of both the app and the terminal.",
+  "descriptions": {
+    "ko": "푸른 기운이 도는 차분한 어두운 테마. 앱과 터미널의 색을 함께 바꿉니다.",
+    "ja": "青みがかった落ち着いたダークテーマ。アプリとターミナルの色をまとめて変えます。",
+    "zh": "带蓝色调的沉稳深色主题，同时改变应用和终端的颜色。",
+    "es": "Un tema oscuro y sereno con un toque azul. Cambia los colores de la app y de la terminal.",
+    "fr": "Un thème sombre et apaisant aux reflets bleus. Il change les couleurs de l'app et du terminal.",
+    "de": "Ein ruhiges dunkles Theme mit blauem Schimmer. Es ändert die Farben von App und Terminal."
+  },
   "author": "agent-hub",
   "light": false,
   "colors": {
@@ -44,8 +61,22 @@
     "cursor": "#8fd3e8",
     "selection": "rgba(100, 190, 220, 0.28)",
     "ansi": [
-      "#243241", "#f0796b", "#6fcf97", "#e8b65c", "#6aa9e0", "#c59ad8", "#5cc4d8", "#c3cfd9",
-      "#5f7385", "#ff9a8e", "#93e2b3", "#f3cf85", "#92c4f0", "#dcb6ea", "#8adcec", "#f0f5f9"
+      "#243241",
+      "#f0796b",
+      "#6fcf97",
+      "#e8b65c",
+      "#6aa9e0",
+      "#c59ad8",
+      "#5cc4d8",
+      "#c3cfd9",
+      "#5f7385",
+      "#ff9a8e",
+      "#93e2b3",
+      "#f3cf85",
+      "#92c4f0",
+      "#dcb6ea",
+      "#8adcec",
+      "#f0f5f9"
     ]
   }
 }

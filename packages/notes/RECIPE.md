@@ -1,30 +1,30 @@
-# 프로젝트 메모
+# Notes
 
-![오른쪽의 메모 칸](preview.svg)
+![The notes pane on the right](preview.svg)
 
-오른쪽에 메모 칸을 둔다. 고른 프로젝트마다 따로 적히고, 쓰는 대로 저장된다.
+Adds a Notes tab to the Files / Changes pane on the right. Each project gets its own notes, saved as you type.
 
-## 보이는 것
+## What you see
 
-- 화면 오른쪽에 폭 300의 칸이 생긴다. 위에 "메모"와 프로젝트 이름, 그 아래에 글 쓰는 자리.
-- 칸의 왼쪽 가장자리를 끌어 폭을 바꿀 수 있다.
+- A [Notes] button appears next to [Files] and [Changes] in the top bar. Click it to open the pane on the right; click again to close it.
+- Inside the pane: "Notes" and the project name, with a place to write below. Drag the pane's left edge to change its width.
 
-## 움직이는 방식
+## How it behaves
 
-- 왼쪽 목록에서 다른 프로젝트를 고르면 그 프로젝트의 메모로 바뀐다.
-- 쓰다가 잠깐 멈추면 저장한다. 앱을 껐다 켜도 남아 있다.
-- 꾸미기 › mod에서 자리를 왼쪽·위·아래로 옮기거나 끌 수 있다.
+- Selecting another project in the list on the left switches to that project's notes.
+- It saves when you pause typing. Notes are still there after you restart the app.
+- In Customize › mods you can move it to the left (below the project list) or turn it off.
 
-## 들어 있는 것
+## What's inside
 
-- `mods/notes/` — 메모 칸 (`mod.json`, `main.js`, `style.css`)
+- `mods/notes/` — the notes pane (`mod.json`, `main.js`, `style.css`)
 
-## 조심할 것
+## Be careful
 
-- 프로그램 실행, 인터넷 접속, 폴더 밖 파일을 쓰지 않는다.
-- 메모는 프로젝트 폴더가 아니라 `data/notes.json`에 둔다. 프로젝트를 지워도 메모는 남는다.
+- It does not run programs, connect to the internet, or use files outside its folder.
+- Notes are kept in `data/notes.json`, not in the project folder. Removing a project does not remove its notes.
 
-## 다 됐는지 보는 법
+## How to check it worked
 
-- `agent-hub ui check mods/notes`가 문제없다고 한다.
-- `agent-hub ui status`에 `notes`가 "켜짐"으로 나오고, 화면 오른쪽에 칸이 보인다.
+- `agent-hub ui check mods/notes` reports no problems.
+- `agent-hub ui status` shows `notes` as on, and a [Notes] button appears in the top bar.

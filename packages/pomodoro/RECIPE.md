@@ -1,32 +1,32 @@
-# 뽀모도로
+# Pomodoro
 
-![상태 표시줄 오른쪽의 타이머](preview.svg)
+![A timer on the right of the status bar](preview.svg)
 
-상태 표시줄 오른쪽에 25분 타이머를 둔다. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.
+Puts a 25-minute timer on the right of the status bar. Click it to start; when it ends, it moves on to a 5-minute break.
 
-## 보이는 것
+## What you see
 
-- 상태 표시줄 오른쪽에 작은 등과 남은 시간(`25:00`)이 보인다.
-- 일하는 동안에는 등이 빨갛고, 쉬는 동안에는 초록이다.
+- A small lamp and the time left (`25:00`) on the right of the status bar.
+- The lamp is red while you work and green during the break.
 
-## 움직이는 방식
+## How it behaves
 
-- 누르면 25분을 세기 시작한다. 다시 누르면 멈추고 처음으로 돌아간다.
-- 25분이 지나면 알림이 뜨고 5분 쉬는 시간을 센다. 쉬는 시간이 끝나면 멈춘다.
-- 끝나는 시각을 저장해 두므로 앱을 껐다 켜도 이어서 센다.
-- 명령 팔레트(⌘⇧P)의 "뽀모도로 시작 / 멈춤"으로도 켜고 끈다.
+- Click to start counting 25 minutes. Click again to stop and reset.
+- After 25 minutes, a notification appears and a 5-minute break starts. It stops when the break ends.
+- It saves the end time, so it keeps counting even after you restart the app.
+- You can also start and stop it with "Start / stop Pomodoro" in the command palette (⌘⇧P).
 
-## 들어 있는 것
+## What's inside
 
-- `mods/pomodoro/` — 타이머 (`mod.json`, `main.js`, `style.css`)
+- `mods/pomodoro/` — the timer (`mod.json`, `main.js`, `style.css`)
 
-## 조심할 것
+## Be careful
 
-- 프로그램 실행, 인터넷 접속, 폴더 밖 파일을 쓰지 않는다.
-- 값은 `hub.storage`에만 둔다 (`data/pomodoro.json`).
+- It does not run programs, connect to the internet, or use files outside its folder.
+- It keeps its values only in `hub.storage` (`data/pomodoro.json`).
 
-## 다 됐는지 보는 법
+## How to check it worked
 
-- `agent-hub ui check mods/pomodoro`가 문제없다고 한다.
-- `agent-hub ui status`에 `pomodoro`가 "켜짐"으로 나온다.
-- `agent-hub ui do pomodoro.toggle`이 `{"running": true}`를 돌려준다.
+- `agent-hub ui check mods/pomodoro` reports no problems.
+- `agent-hub ui status` shows `pomodoro` as on.
+- `agent-hub ui do pomodoro.toggle` returns `{"running": true}`.

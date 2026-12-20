@@ -3,22 +3,25 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""갤러리 목록(registry.json)을 만든다.
+"""Build the gallery list (registry.json).
 
-두 군데에서 모은다.
+It collects packages from two places:
 
-1. 이 저장소의 `gallery/packages/<이름>/` — 앱에도 들어 있는 꾸러미.
-2. (`--topics`를 주면) GitHub에서 주제가 `agent-hub-mod` · `agent-hub-layout` · `agent-hub-theme`인
-   공개 저장소. 저장소 안에서 `RECIPE.md`가 있고 `mods/` · `layouts/` · `themes/` 가운데 하나라도 있는
-   폴더를 꾸러미로 본다.
+1. `gallery/packages/<name>/` in this repository — the packages that also ship with the app.
+2. (with `--topics`) public GitHub repositories with the topic `agent-hub-mod`, `agent-hub-layout` or
+   `agent-hub-theme`. Inside such a repository, every folder that has a `RECIPE.md` and at least one of
+   `mods/`, `layouts/` or `themes/` counts as a package.
 
-만든 파일 하나를 갤러리 사이트(`gallery/site/index.html`)와 앱(꾸미기 › 갤러리)이 함께 읽는다.
+The gallery site (`gallery/site/index.html`) and the app (Customize › Gallery) both read the one file it writes.
 
-    uv run gallery/tools/build_registry.py                      # 이 저장소의 꾸러미만
-    uv run gallery/tools/build_registry.py --repo 주인/저장소 --topics
+    uv run gallery/tools/build_registry.py                      # only this repository's packages
+    uv run gallery/tools/build_registry.py --repo owner/repo --topics
 
-아무도 검토하지 않는다. 목록은 "이런 것이 있다"만 알려 주고, 넣을지는 넣는 사람과 그 에이전트가
-코드를 읽고 정한다. 그래서 mod가 쓰는 힘(`uses`)을 목록에 함께 싣는다.
+Nobody reviews the list. It only says "this exists"; whoever installs a package decides, with their agent,
+after reading the code. That is why the list also carries what each mod uses (`uses`).
+
+Titles and descriptions come from `RECIPE.md` (English). Translations come from the package's main file
+(the layout, else the first mod's `mod.json`, else the theme): its `titles` and `descriptions` maps.
 """
 
 from __future__ import annotations
@@ -42,6 +45,8 @@ NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 # 주소에 그대로 넣어도 되는 경로 (빈 것은 저장소의 맨 위).
 SAFE_PATH = re.compile(r"^[A-Za-z0-9._/-]*$")
 USES = ("exec", "fetch", "files")
+# 번역을 싣는 언어 (영어는 title · description 자체).
+LANGS = ("ko", "ja", "zh", "es", "fr", "de")
 REPOS_MAX = 300
 PACKAGES_PER_REPO = 20
 
@@ -90,7 +95,37 @@ def uses_of(manifests: list[str]) -> list[str]:
     return [u for u in USES if u in found]
 
 
-def entry(*, owner, name, mods, layouts, themes, manifests, recipe, source, preview, recipe_url, stars=0, updated=None):
+def main_file(mods: list[str], layouts: list[str], themes: list[str]) -> str | None:
+    """번역을 읽을 파일: 레이아웃, 아니면 첫 mod의 mod.json, 아니면 테마 (꾸러미 폴더에서 본 경로)."""
+    if layouts:
+        return f"layouts/{layouts[0]}.json"
+    if mods:
+        return f"mods/{mods[0]}/mod.json"
+    if themes:
+        return f"themes/{themes[0]}.json"
+    return None
+
+
+def translations(text: str | None) -> dict:
+    """`titles` · `descriptions` 가운데 아는 언어의 글만, 한 줄로 잘라서."""
+    try:
+        data = json.loads(text or "")
+    except ValueError:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out = {}
+    for field, limit in (("titles", 80), ("descriptions", 400)):
+        table = data.get(field)
+        if not isinstance(table, dict):
+            continue
+        picked = {lang: clean(table[lang], limit) for lang in LANGS if isinstance(table.get(lang), str) and table[lang].strip()}
+        if picked:
+            out[field] = picked
+    return out
+
+
+def entry(*, owner, name, mods, layouts, themes, manifests, recipe, source, preview, recipe_url, main=None, stars=0, updated=None):
     title, description = recipe_summary(recipe or "")
     out = {
         "id": f"{owner}/{name}",
@@ -102,6 +137,7 @@ def entry(*, owner, name, mods, layouts, themes, manifests, recipe, source, prev
         "source": source,
         "stars": stars,
     }
+    out.update(translations(main))
     if preview:
         out["preview"] = preview
     uses = uses_of(manifests)
@@ -137,7 +173,7 @@ def local_packages(root: Path, repo: str | None, branch: str, site: Path | None,
         themes = sorted(p.stem for p in (folder / "themes").glob("*.json"))
         recipe = folder / "RECIPE.md"
         if not recipe.is_file() or not (mods or layouts or themes):
-            print(f"건너뜀: {folder.name} (RECIPE.md가 없거나 들어 있는 것이 없음)", file=sys.stderr)
+            print(f"Skipped: {folder.name} (no RECIPE.md, or nothing inside)", file=sys.stderr)
             continue
         picture = next((p for p in PREVIEWS if (folder / p).is_file()), None)
         rel = f"{base}/{folder.name}"
@@ -154,6 +190,7 @@ def local_packages(root: Path, repo: str | None, branch: str, site: Path | None,
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(folder / picture, target)
             preview = preview or f"previews/{target.name}"
+        main = main_file(mods, layouts, themes)
         out.append(
             entry(
                 owner="agent-hub",
@@ -166,6 +203,7 @@ def local_packages(root: Path, repo: str | None, branch: str, site: Path | None,
                 source=source,
                 preview=preview,
                 recipe_url=recipe_url,
+                main=(folder / main).read_text(encoding="utf-8") if main else None,
             )
         )
     return out
@@ -215,7 +253,7 @@ def remote_packages(hub: GitHub) -> list[dict]:
         try:
             found = hub.json(f"/search/repositories?q=topic:{topic}&sort=stars&order=desc&per_page=100")
         except (urllib.error.URLError, TimeoutError, ValueError) as e:
-            print(f"주제 {topic}을 찾지 못함: {e}", file=sys.stderr)
+            print(f"Could not search topic {topic}: {e}", file=sys.stderr)
             continue
         for repo in found.get("items", []):
             if repo.get("private") or repo.get("archived") or repo.get("disabled"):
@@ -227,14 +265,14 @@ def remote_packages(hub: GitHub) -> list[dict]:
         try:
             tree = hub.json(f"/repos/{full}/git/trees/{urllib.parse.quote(branch)}?recursive=1")
         except (urllib.error.URLError, TimeoutError, ValueError) as e:
-            print(f"건너뜀: {full} ({e})", file=sys.stderr)
+            print(f"Skipped: {full} ({e})", file=sys.stderr)
             continue
         paths = {item["path"] for item in tree.get("tree", []) if item.get("type") == "blob"}
         owner = repo["owner"]["login"]
         for root in package_roots(paths):
             if not SAFE_PATH.match(root) or not SAFE_PATH.match(branch):
                 # 주소에 그대로 넣을 수 없는 이름(빈칸, 한글 …)이다. 앱도 이런 주소는 받지 않는다.
-                print(f"건너뜀: {full} / {root or '(맨 위)'} (폴더나 가지 이름에 쓸 수 없는 글자)", file=sys.stderr)
+                print(f"Skipped: {full} / {root or '(top level)'} (folder or branch name has characters that can't be used)", file=sys.stderr)
                 continue
             prefix = f"{root}/" if root else ""
             inside = lambda kind, tail: sorted({p[len(prefix) + len(kind) + 1 :].split("/")[0] for p in paths if p.startswith(f"{prefix}{kind}/") and p.endswith(tail)})
@@ -246,6 +284,14 @@ def remote_packages(hub: GitHub) -> list[dict]:
                 continue
             picture = next((p for p in PREVIEWS if f"{prefix}{p}" in paths), None)
             web = f"https://github.com/{full}"
+            main = main_file(mods, layouts, themes)
+            texts = [hub.text(full, branch, f"{prefix}mods/{m}/mod.json") for m in mods]
+            manifests = [t for t in texts if t]
+            if main and main.startswith("mods/"):
+                # 첫 mod의 mod.json은 위에서 이미 받았다.
+                main_text = texts[0]
+            else:
+                main_text = hub.text(full, branch, f"{prefix}{main}") if main else None
             out.append(
                 entry(
                     owner=owner,
@@ -253,11 +299,12 @@ def remote_packages(hub: GitHub) -> list[dict]:
                     mods=mods,
                     layouts=layouts,
                     themes=themes,
-                    manifests=[t for t in (hub.text(full, branch, f"{prefix}mods/{m}/mod.json") for m in mods) if t],
+                    manifests=manifests,
                     recipe=hub.text(full, branch, f"{prefix}RECIPE.md"),
                     source=f"{web}/tree/{branch}/{root}" if root else web,
                     preview=f"https://raw.githubusercontent.com/{full}/{branch}/{prefix}{picture}" if picture else None,
                     recipe_url=f"{web}/blob/{branch}/{prefix}RECIPE.md",
+                    main=main_text,
                     stars=int(repo.get("stargazers_count") or 0),
                     updated=(repo.get("pushed_at") or "")[:10] or None,
                 )
@@ -268,13 +315,13 @@ def remote_packages(hub: GitHub) -> list[dict]:
 
 def main() -> int:
     here = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser(description="갤러리 목록(registry.json)을 만든다.")
-    parser.add_argument("--packages", type=Path, default=here / "packages", help="이 저장소의 꾸러미 폴더")
-    parser.add_argument("--out", type=Path, default=here / "site" / "registry.json")
-    parser.add_argument("--repo", help="이 저장소가 올라간 곳 (주인/저장소). 주면 꾸러미가 GitHub 주소를 가리킨다")
-    parser.add_argument("--branch", default="main")
-    parser.add_argument("--packages-path", help="저장소 맨 위에서 본 꾸러미 폴더의 경로 (주지 않으면 git에 물어본다)")
-    parser.add_argument("--topics", action="store_true", help="GitHub에서 주제로 다른 사람의 꾸러미도 찾는다")
+    parser = argparse.ArgumentParser(description="Build the gallery list (registry.json).")
+    parser.add_argument("--packages", type=Path, default=here / "packages", help="this repository's packages folder")
+    parser.add_argument("--out", type=Path, default=here / "site" / "registry.json", help="where to write registry.json")
+    parser.add_argument("--repo", help="where this repository is published (owner/repo); packages then point to GitHub URLs")
+    parser.add_argument("--branch", default="main", help="branch of --repo (default: main)")
+    parser.add_argument("--packages-path", help="path of the packages folder from the repository root (asks git if omitted)")
+    parser.add_argument("--topics", action="store_true", help="also find other people's packages on GitHub by topic")
     parser.add_argument("--api", default="https://api.github.com")
     parser.add_argument("--raw", default="https://raw.githubusercontent.com")
     args = parser.parse_args()
@@ -293,7 +340,7 @@ def main() -> int:
     registry = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "entries": entries}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(entries)}개를 {args.out}에 썼습니다.")
+    print(f"Wrote {len(entries)} {'entry' if len(entries) == 1 else 'entries'} to {args.out}.")
     return 0
 
 

@@ -1,0 +1,29 @@
+{
+  "title": "World of Codecraft",
+  "titles": {
+    "ko": "월드 오브 코드크래프트",
+    "ja": "ワールド・オブ・コードクラフト",
+    "zh": "代码争霸世界",
+    "es": "World of Codecraft",
+    "fr": "World of Codecraft",
+    "de": "World of Codecraft"
+  },
+  "description": "Draws the World of Codecraft layout: a pixel-art fantasy village where agents are heroes. They work at their class's building, rest by the campfire, flash a \"!\" when they need you and show a golden \"?\" when a quest is done. Click a hero to open its terminal.",
+  "descriptions": {
+    "ko": "World of Codecraft 레이아웃을 그린다: 에이전트가 영웅인 픽셀 그림 판타지 마을. 영웅은 제 직업의 건물에서 일하고, 모닥불 곁에서 쉬고, 사람이 필요하면 \"!\"를 깜박이고, 퀘스트를 마치면 금빛 \"?\"를 띄운다. 영웅을 누르면 그 터미널이 열린다.",
+    "ja": "World of Codecraft レイアウトを描きます。エージェントが英雄になるピクセルアートのファンタジー村。英雄は職業の建物で働き、焚き火のそばで休み、あなたが必要なときは「!」を点滅させ、クエストを終えると金色の「?」を浮かべます。英雄をクリックするとそのターミナルが開きます。",
+    "zh": "绘制 World of Codecraft 布局：代理化身英雄的像素风奇幻村庄。英雄在职业对应的建筑里工作，在篝火旁休息，需要你时闪烁“!”，完成任务时显示金色“?”。点击英雄即可打开其终端。",
+    "es": "Dibuja el diseño World of Codecraft: una aldea fantástica en pixel art donde los agentes son héroes. Trabajan en el edificio de su clase, descansan junto a la hoguera, hacen parpadear un «!» cuando te necesitan y muestran un «?» dorado al terminar una misión. Haz clic en un héroe para abrir su terminal.",
+    "fr": "Dessine la disposition World of Codecraft : un village fantastique en pixel art où les agents sont des héros. Ils travaillent au bâtiment de leur classe, se reposent au feu de camp, font clignoter un « ! » quand ils ont besoin de vous et affichent un « ? » doré quand une quête est finie. Cliquez sur un héros pour ouvrir son terminal.",
+    "de": "Zeichnet das Layout World of Codecraft: ein Pixel-Art-Fantasydorf, in dem Agenten Helden sind. Sie arbeiten am Gebäude ihrer Klasse, rasten am Lagerfeuer, lassen ein „!“ blinken, wenn sie dich brauchen, und zeigen ein goldenes „?“, wenn eine Quest fertig ist. Klick auf einen Helden öffnet sein Terminal."
+  },
+  "version": "1.0.0",
+  "author": "agent-hub (ported from kevinpardo/world-of-codecraft)",
+  "homepage": "https://github.com/kevinpardo/world-of-codecraft",
+  "place": "none",
+  "palette": [
+    { "title": "World of Codecraft: immersive village on/off", "command": "world-of-codecraft.mode", "words": "immersion immersive village workshop 몰입 마을" },
+    { "title": "World of Codecraft: animations on/off", "command": "world-of-codecraft.animations", "words": "animation still motion 움직임" },
+    { "title": "World of Codecraft: show/hide the village", "command": "world-of-codecraft.village", "words": "village map town 마을 지도" }
+  ]
+}

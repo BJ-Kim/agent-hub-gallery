@@ -1,10 +1,26 @@
 {
-  "title": "뽀모도로",
-  "description": "상태 표시줄의 25분 타이머. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.",
+  "title": "Pomodoro",
+  "titles": {
+    "ko": "뽀모도로",
+    "ja": "ポモドーロ",
+    "zh": "番茄钟",
+    "es": "Pomodoro",
+    "fr": "Pomodoro",
+    "de": "Pomodoro"
+  },
+  "description": "A 25-minute timer in the status bar. Click to start; when it ends, a 5-minute break begins.",
+  "descriptions": {
+    "ko": "상태 표시줄의 25분 타이머. 누르면 시작하고, 끝나면 5분 쉬는 시간으로 넘어간다.",
+    "ja": "ステータスバーの25分タイマー。クリックで開始し、終わると5分の休憩に移ります。",
+    "zh": "状态栏中的 25 分钟计时器。点击开始，结束后进入 5 分钟休息。",
+    "es": "Temporizador de 25 minutos en la barra de estado. Haz clic para empezar; al terminar, empieza un descanso de 5 minutos.",
+    "fr": "Minuteur de 25 minutes dans la barre d'état. Cliquez pour démarrer ; à la fin, une pause de 5 minutes commence.",
+    "de": "25-Minuten-Timer in der Statusleiste. Klicken zum Starten; danach folgt eine 5-minütige Pause."
+  },
   "version": "1.0.0",
   "author": "agent-hub",
   "place": "status",
   "side": "right",
   "order": 10,
-  "palette": [{ "title": "뽀모도로 시작 / 멈춤", "command": "pomodoro.toggle", "words": "pomodoro timer 타이머" }]
+  "palette": [{ "title": "Start / stop Pomodoro", "titles": {"ko": "뽀모도로 시작 / 멈춤", "ja": "ポモドーロを開始 / 停止", "zh": "开始 / 停止番茄钟", "es": "Iniciar / detener Pomodoro", "fr": "Démarrer / arrêter le Pomodoro", "de": "Pomodoro starten / stoppen"}, "command": "pomodoro.toggle", "words": "pomodoro timer 뽀모도로 타이머" }]
 }

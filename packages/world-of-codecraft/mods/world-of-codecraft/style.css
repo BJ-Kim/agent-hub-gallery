@@ -1,0 +1,1231 @@
+/* World of Codecraft. 픽셀 그림의 색은 그림의 일부라서 고정했다 (따뜻한 빛, 보랏빛 그늘).
+   테마를 바꿔도 마을과 틀은 그대로이고, 앱의 나머지는 함께 오는 테마(world-of-codecraft)를 따른다.
+   글꼴: 제목은 Cinzel, 읽는 글은 Alegreya Sans (fonts/, SIL OFL 1.1). */
+
+.wocc {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: #f6ead0;
+  font-family: 'Alegreya Sans', var(--font);
+  line-height: 1.15;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ───────── 화면 조각 아틀라스 ───────── */
+
+.u {
+  display: block;
+  flex: none;
+  background-image: url('art/ui.webp');
+  background-size: var(--ui-size);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.fr {
+  position: absolute;
+}
+
+/* ───────── 글자 ───────── */
+
+.t {
+  display: block;
+  font-family: 'Alegreya Sans', var(--font);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b13 { font-size: 13px; }
+.b14 { font-size: 14px; }
+.b15 { font-size: 15px; font-weight: 800; }
+.b16 { font-size: 16px; font-weight: 800; }
+.b18 { font-size: 18px; font-weight: 800; }
+.b20 { font-size: 20px; font-weight: 800; }
+.c-muted { color: #cdb98f; }
+.c-dim { color: #9a8a72; }
+.c-parch { color: #e9d9b4; }
+.c-gold,
+.c-goldhi { color: #ffe39a; }
+.c-ok { color: #6fdc78; }
+.c-red { color: #ff6a52; }
+.c-ink { color: #2e2016; }
+.c-inksoft { color: #5e4630; }
+.c-wax { color: #9c2230; }
+.c-pink { color: #ffd8cc; }
+.ell {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.none { flex: none; }
+.tight { line-height: 1.05; }
+
+.ttl {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Cinzel', var(--font);
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffe39a;
+}
+
+/* ───────── 말풍선 ───────── */
+
+.tip {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  max-width: 340px;
+  padding: 6px 9px;
+  border: 2px solid #2e2016;
+  border-radius: 3px;
+  background: #efe2bf;
+  color: #2e2016;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  font: 700 14px/1.3 'Alegreya Sans', var(--font);
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease, visibility 0s linear 120ms;
+}
+.tip.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 120ms ease 420ms, visibility 0s linear 420ms;
+}
+
+/* ───────── 단추 ───────── */
+
+.wbtn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #f6ead0;
+  cursor: pointer;
+}
+.wbtn .face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wbtn .face.p,
+.wbtn .face.h {
+  opacity: 0;
+}
+.wbtn:hover .face.p,
+.wbtn:hover .face.h {
+  opacity: 1;
+}
+.wbtn:active .face.h {
+  opacity: 0;
+}
+.wbtn-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wbtn:active .wbtn-in {
+  transform: translateY(1px);
+}
+.wbtn:focus-visible,
+.ibtn:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid #f2c25a;
+  outline-offset: 1px;
+}
+.wbtn.wide {
+  width: 100%;
+}
+.wbtn.grow {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.wbtn .ic {
+  display: flex;
+  color: #f6ead0;
+}
+
+.ibtn {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ibtn .face {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.ibtn .face.p,
+.ibtn .face.h {
+  opacity: 0;
+}
+.ibtn:hover .face.p,
+.ibtn:hover .face.h {
+  opacity: 1;
+}
+.ibtn:active .face.h {
+  opacity: 0;
+}
+.ibtn-in {
+  position: absolute;
+  left: 6px;
+  top: 5px;
+}
+
+/* ───────── 보석과 표 ───────── */
+
+.gem-none {
+  display: block;
+  flex: none;
+}
+.gem.st-blocked,
+.mark.st-blocked {
+  animation: wocc-flash 520ms ease-in-out infinite alternate;
+}
+.gem.st-done,
+.mark.st-done {
+  animation: wocc-glint 1400ms ease-in-out infinite alternate;
+}
+.well {
+  position: relative;
+  background: #231b27;
+  box-shadow: inset 1px 1px 0 #0c080c, inset -1px -1px 0 #4a3a2e;
+}
+
+/* ───────── 머리띠 (bandeau) ───────── */
+
+.heading {
+  position: relative;
+  flex: none;
+  height: 30px;
+}
+.heading-in {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.heading .extra {
+  flex: none;
+}
+.leather {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, #2b1e16, #100b0a);
+}
+
+/* ───────── 지휘 칸 ───────── */
+
+.panel {
+  position: relative;
+  flex: none;
+  width: 262px;
+  height: 100%;
+  overflow: hidden;
+  background: #1d1410;
+}
+.command-box {
+  width: 100%;
+  height: 100%;
+}
+.command-box .panel {
+  width: 100%;
+}
+.panel-in {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.mini-wrap {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  padding: 5px;
+  background: #0c0a0e;
+}
+.mini {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+.mini-img {
+  position: absolute;
+  inset: 0;
+  background-image: url('art/world/minimap.webp');
+  background-size: 100% 100%;
+}
+.mini-dots {
+  position: absolute;
+  inset: 0;
+}
+.dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border: 1px solid #000;
+}
+.dot.flash {
+  animation: wocc-flash 420ms ease-in-out infinite alternate;
+}
+.mini-view {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border: 1px solid #fff;
+}
+.toggle-box {
+  flex: none;
+  display: flex;
+}
+.card-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 2px 0;
+}
+.card-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.card-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Cinzel', var(--font);
+  font-weight: 700;
+  font-size: 19px;
+  color: #ffe39a;
+}
+.card-st {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-q {
+  padding: 1px 5px;
+  border-radius: 2px;
+  min-width: 0;
+}
+.card-btns {
+  display: flex;
+  gap: 6px;
+  padding-top: 4px;
+}
+.card-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+/* ───────── 게시판 ───────── */
+
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1d1410;
+}
+.board-in {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.quarters {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #8a6334 transparent;
+}
+.quarters::-webkit-scrollbar {
+  width: 6px;
+}
+.quarters::-webkit-scrollbar-thumb {
+  background: #8a6334;
+  border-radius: 3px;
+}
+.quarter {
+  position: relative;
+  margin: 6px 2px 0;
+  background: #231b27;
+}
+.quarter.sel {
+  background: #2e2433;
+}
+.quarter.alarm {
+  animation: wocc-alarm 900ms ease-in-out infinite alternate;
+}
+.quarter-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+}
+.q-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 4px 0 6px;
+  cursor: pointer;
+}
+.q-head:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.q-banner {
+  flex: none;
+  margin-top: -6px;
+}
+.q-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.medal {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.medal .u {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.medal-n {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', var(--font);
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffe39a;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 2px 3px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px 0 3px;
+  border-radius: 2px;
+  background: #17111a;
+  box-shadow: inset 1px 1px 0 #0c080c, inset -1px -1px 0 #3e3040;
+  color: #e9d9b4;
+}
+.chip.red {
+  background: #4a1418;
+  box-shadow: inset 1px 1px 0 #0c080c, inset -1px -1px 0 #a0303a;
+  color: #ffd8cc;
+}
+.quests {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.quest {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px 0 5px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.quest:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.quest.red {
+  background: #3a1216;
+}
+.quest.on {
+  background: #e9d9b4;
+}
+.quest.on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #9c2230;
+}
+.q-mark {
+  flex: none;
+  width: 16px;
+  display: flex;
+  justify-content: center;
+}
+.q-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #6f6252;
+}
+.quest.on .q-dot {
+  background: #5e4630;
+}
+.q-faces {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+.adds {
+  display: flex;
+  gap: 6px;
+  margin: 10px 2px 0;
+}
+.empty {
+  padding: 14px 8px 4px;
+  white-space: normal;
+}
+.empty .t {
+  white-space: normal;
+}
+
+/* ───────── 박공 ───────── */
+
+.fronton {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #140e0b;
+}
+.f-row {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+[data-hide] {
+  display: none !important;
+}
+.cartouche {
+  position: relative;
+  flex: none;
+  width: 284px;
+  height: 42px;
+}
+.cart-bg,
+.plaque-bg,
+.hour-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.cart-blason {
+  position: absolute;
+  left: 10px;
+  top: 3px;
+}
+.cart-txt {
+  position: absolute;
+  left: 46px;
+  right: 6px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.logo {
+  white-space: nowrap;
+  font-family: 'Cinzel Decorative', 'Cinzel', var(--font);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.1;
+  color: #ffe39a;
+}
+.plaque {
+  position: relative;
+  flex: none;
+  width: 136px;
+  height: 40px;
+}
+.plaque-ic {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plaque-txt {
+  position: absolute;
+  left: 42px;
+  right: 8px;
+  top: 4px;
+  bottom: 4px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.no-sub .sub,
+.no-hourname .hourname {
+  display: none;
+}
+.f-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  min-width: 120px;
+  max-width: 620px;
+}
+.scroll-banner {
+  flex: none;
+  height: 40px;
+  margin-top: 2px;
+}
+.rouleau {
+  position: relative;
+  flex-shrink: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.rouleau-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.hour {
+  position: relative;
+  flex: none;
+  width: 170px;
+  height: 40px;
+}
+.hour-ic {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+}
+.hour-txt {
+  position: absolute;
+  left: 42px;
+  right: 10px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.no-hourname .hour-txt {
+  justify-content: flex-end;
+}
+
+/* ───────── 칸 머리 ───────── */
+
+.pane-head {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.ph-row {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 28px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ph-state {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 6px 0 2px;
+  border-radius: 2px;
+  background: rgba(14, 10, 12, 0.8);
+}
+
+/* ───────── 터미널 둘레의 틀 ───────── */
+
+.rail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.rail-mid {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 14px;
+  overflow: hidden;
+}
+
+/* ───────── 마을 ───────── */
+
+.village {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #120c0e;
+}
+.view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #3f6b2c;
+  cursor: grab;
+  touch-action: none;
+}
+.view.dragging {
+  cursor: grabbing;
+}
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  isolation: isolate;
+  will-change: transform;
+}
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.img {
+  position: absolute;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.stage,
+.glows,
+.smoke {
+  pointer-events: none;
+}
+.stage [data-click] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.bld {
+  position: absolute;
+}
+.glow-at {
+  position: absolute;
+}
+.glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: wocc-glow 1s ease-in-out infinite alternate;
+}
+.puff {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: wocc-smoke 3s linear infinite;
+}
+.front {
+  position: absolute;
+}
+.front-img {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+/* 영웅 */
+.unit,
+.thing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.unit {
+  will-change: transform;
+}
+.spr {
+  position: absolute;
+  overflow: hidden;
+}
+.strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.hit {
+  position: absolute;
+}
+.ring,
+.mark-over {
+  position: absolute;
+}
+.ring.flash {
+  animation: wocc-flash 460ms ease-in-out infinite alternate;
+}
+.ring.breathe {
+  animation: wocc-glint 1100ms ease-in-out infinite alternate;
+}
+.mark-over.bounce {
+  animation: wocc-bounce 500ms ease-in-out infinite alternate, wocc-flash 520ms ease-in-out infinite alternate;
+}
+.mark-over.float {
+  animation: wocc-float 900ms ease-in-out infinite alternate;
+}
+.say {
+  position: absolute;
+  display: inline-grid;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  border: 2px solid #2e2016;
+  border-radius: 3px;
+  background: #e9d9b4;
+  color: #9c2230;
+  font: 800 15px/1 'Alegreya Sans', var(--font);
+  white-space: nowrap;
+}
+.say span {
+  grid-area: 1 / 1;
+  animation: wocc-third 2700ms step-end infinite;
+}
+.still .say span:not(:first-child) {
+  visibility: hidden;
+}
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffe39a;
+  animation: wocc-rise 1s linear infinite;
+}
+.spark.s2 {
+  background: #fff2c0;
+}
+.zz {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-size: 8px 8px;
+  image-rendering: pixelated;
+  animation: wocc-zz 2600ms linear infinite;
+}
+.hp {
+  position: absolute;
+  width: 30px;
+  height: 5px;
+  border: 1px solid #000;
+  background: #1b1420;
+}
+.hp i {
+  display: block;
+  height: 100%;
+}
+
+/* 생물 (두 배로 그린 그림을 반으로 보인다) */
+.cs {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+}
+.alt {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.alt > .alt-a {
+  animation: wocc-alt-a 1s step-end infinite;
+  animation-duration: inherit;
+}
+.alt > .alt-b {
+  opacity: 0;
+  animation: wocc-alt-b 1s step-end infinite;
+  animation-duration: inherit;
+}
+.orbit-x {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: wocc-ox 5s ease-in-out infinite alternate;
+}
+.orbit-y {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: wocc-oy 2s ease-in-out infinite alternate;
+}
+.blow-hit {
+  opacity: 0;
+  animation: wocc-hit 2500ms step-end infinite;
+}
+.blow-ready {
+  animation: wocc-ready 2500ms step-end infinite;
+}
+.blow-atk {
+  opacity: 0;
+  animation: wocc-atk 2500ms step-end infinite;
+}
+.flash-hit {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff6d8;
+  opacity: 0;
+  animation: wocc-fhit 2500ms linear infinite;
+}
+.felled {
+  opacity: 0;
+  animation: wocc-felled 1200ms ease-out 1 both;
+}
+.poof {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(232, 226, 208, 0.67);
+  opacity: 0;
+  animation: wocc-poof 1200ms ease-out 1 both;
+}
+.pips {
+  position: absolute;
+  display: flex;
+  gap: 1px;
+}
+.pips i {
+  display: block;
+  width: 5px;
+  height: 4px;
+  border: 1px solid #000;
+  background: #3a2a2a;
+}
+.pips i.on {
+  background: #e5685a;
+}
+
+/* 마을 사람과 짐승 */
+.shadow {
+  position: absolute;
+  left: -12px;
+  top: -4px;
+  width: 24px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+}
+.bob {
+  position: absolute;
+  animation: wocc-bob 520ms ease-in-out infinite alternate;
+}
+.lantern {
+  position: absolute;
+  top: -46px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 74, 0.35), rgba(255, 184, 74, 0.08) 60%, transparent 72%);
+  animation: wocc-lantern 900ms ease-in-out infinite alternate;
+}
+.ripple {
+  position: absolute;
+  left: -9px;
+  top: -3px;
+  width: 18px;
+  height: 6px;
+  border: 1px solid rgba(230, 246, 255, 0.8);
+  border-radius: 50%;
+  opacity: 0;
+  animation: wocc-ripple 4s linear infinite;
+}
+.leap {
+  position: absolute;
+  opacity: 0;
+  animation: wocc-leap 4s ease-out infinite;
+}
+.coin {
+  position: absolute;
+  width: 14px;
+  height: 12px;
+  background-size: 14px 12px;
+  image-rendering: pixelated;
+}
+.fair .string {
+  position: absolute;
+  border-top: 1px solid #3a2a1a;
+}
+.pennant {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  animation: wocc-pennant 1600ms ease-in-out infinite alternate;
+}
+
+/* 연대기 */
+.chron {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+}
+.ev {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: rgba(11, 8, 16, 0.73);
+  white-space: nowrap;
+  font: 700 16px/1 'Alegreya Sans', var(--font);
+  pointer-events: auto;
+}
+.ev.link {
+  cursor: pointer;
+}
+.ev-t {
+  flex: none;
+  color: #8a8296;
+}
+.ev-tag {
+  flex: none;
+}
+.ev-x {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f6ead0;
+}
+
+/* ───────── 멈춤 ───────── */
+
+/* 칸이 숨었거나 창이 안 보이면 움직임을 멈춘다. */
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+}
+/* 움직임을 껐으면 멈춘 그림 (첫 프레임). */
+.still *,
+.still *::before,
+.still *::after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wocc *,
+  .wocc *::before,
+  .wocc *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wocc .say span:not(:first-child) {
+    visibility: hidden;
+  }
+}
+
+/* ───────── 움직임 ───────── */
+
+@keyframes wocc-strip {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes wocc-flash {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+@keyframes wocc-glint {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+@keyframes wocc-alarm {
+  from { opacity: 0.86; }
+  to { opacity: 1; }
+}
+@keyframes wocc-bounce {
+  from { translate: 0 0; }
+  to { translate: 0 -8px; }
+}
+@keyframes wocc-float {
+  from { translate: 0 2px; }
+  to { translate: 0 -6px; }
+}
+@keyframes wocc-third {
+  0% { opacity: 1; }
+  33.333% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes wocc-rise {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 0 -36px; opacity: 0; }
+}
+@keyframes wocc-zz {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 0 -24px; opacity: 0; }
+}
+@keyframes wocc-glow {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+@keyframes wocc-smoke {
+  from { translate: 0 0; opacity: 0.85; }
+  to { translate: var(--dx, 10px) var(--dy, -44px); opacity: 0; }
+}
+@keyframes wocc-alt-a {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes wocc-alt-b {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes wocc-ox {
+  from { translate: 0 0; }
+  to { translate: var(--ox, 90px) 0; }
+}
+@keyframes wocc-oy {
+  from { translate: 0 calc(var(--oy, 16px) / -2); }
+  to { translate: 0 calc(var(--oy, 16px) / 2); }
+}
+@keyframes wocc-hit {
+  0% { opacity: 1; }
+  36% { opacity: 0; }
+}
+@keyframes wocc-ready {
+  0% { opacity: 0; }
+  36% { opacity: 1; }
+  68% { opacity: 0; }
+}
+@keyframes wocc-atk {
+  0% { opacity: 0; }
+  68% { opacity: 1; }
+}
+@keyframes wocc-fhit {
+  0% { opacity: 1; }
+  18% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes wocc-felled {
+  from { opacity: 0.9; translate: 0 0; }
+  to { opacity: 0; translate: 0 -16px; }
+}
+@keyframes wocc-poof {
+  from { opacity: 0.8; scale: 1; }
+  to { opacity: 0; scale: 1.5; }
+}
+@keyframes wocc-bob {
+  from { translate: 0 0; }
+  to { translate: 0 -2px; }
+}
+@keyframes wocc-lantern {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+@keyframes wocc-ripple {
+  0% { opacity: 0; }
+  83% { opacity: 0; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes wocc-leap {
+  0% { opacity: 0; translate: 0 6px; }
+  58% { opacity: 0; translate: 0 6px; }
+  62% { opacity: 1; }
+  71% { translate: 0 -16px; }
+  80% { opacity: 1; }
+  84% { opacity: 0; translate: 0 6px; }
+  100% { opacity: 0; translate: 0 6px; }
+}
+@keyframes wocc-pennant {
+  from { translate: 0 0; }
+  to { translate: 0 2px; }
+}

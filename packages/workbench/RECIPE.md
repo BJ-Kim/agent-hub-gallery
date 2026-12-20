@@ -1,32 +1,32 @@
-# 작업대
+# Workbench
 
-![오른쪽에 에이전트 현황이 있는 배치](preview.svg)
+![A layout with the agent board on the right](preview.svg)
 
-오른쪽에 모든 프로젝트의 에이전트 현황을 세워 두는 레이아웃이다. 여러 프로젝트를 한꺼번에 돌릴 때 누가 일하고 있는지 한눈에 보인다.
+A layout that keeps an agent board for every project on the right. When you run many projects at once, you can see at a glance who is working.
 
-## 보이는 것
+## What you see
 
-- 왼쪽: 프로젝트 목록 (폭 220). 가운데: 프로젝트 상세, 그 아래 터미널.
-- 오른쪽: "에이전트 현황" 칸 (폭 280). 프로젝트마다 에이전트 이름과 상태(쉬는 중 · 일하는 중 · 터미널에서 쓰는 중)가 한 줄씩.
-- 파일·변경 패널은 열면 현황 칸의 왼쪽에 선다. 아래에는 상태 표시줄.
+- Left: the project list (width 220). Middle: project details as the first tab, with terminals opening as tabs next to it.
+- Right: the "Agent board" pane (width 280). One line per agent for each project, with its name and status (idle · working · in use in terminal).
+- When opened, the Files / Changes panel sits to the left of the board. The status bar is at the bottom.
 
-## 움직이는 방식
+## How it behaves
 
-- 현황의 프로젝트 이름을 누르면 그 프로젝트로 간다. 에이전트를 누르면 그 에이전트가 열린다.
-- 에이전트가 일을 시작하거나 끝내면 바로 바뀐다.
-- 프로젝트 목록과 현황 칸의 가장자리를 끌어 폭을 바꿀 수 있다.
+- Click a project name on the board to go to that project. Click an agent to open it.
+- It updates as soon as an agent starts or finishes work.
+- Drag the edges of the project list and the board to change their width.
 
-## 들어 있는 것
+## What's inside
 
-- `layouts/workbench.json` — 배치
-- `mods/agents-board/` — 오른쪽의 현황 칸. 자리는 레이아웃이 정하므로 `place`는 `none`이다.
+- `layouts/workbench.json` — the layout
+- `mods/agents-board/` — the board on the right. The layout decides where it goes, so its `place` is `none`.
 
-## 조심할 것
+## Be careful
 
-- 프로그램 실행, 인터넷 접속, 폴더 밖 파일을 쓰지 않는다.
-- `agents-board`라는 mod가 이미 있으면 다른 이름으로 들어가고, 레이아웃도 그 이름을 가리키게 고쳐진다.
+- It does not run programs, connect to the internet, or use files outside its folder.
+- If a mod named `agents-board` already exists, it is added under another name and the layout is updated to point to that name.
 
-## 다 됐는지 보는 법
+## How to check it worked
 
-- `agent-hub ui check layouts/workbench.json`과 `agent-hub ui check mods/agents-board`가 문제없다고 한다.
-- `agent-hub ui do layout.switch '{"name":"workbench"}'` 뒤에 `agent-hub ui status`의 레이아웃이 `workbench`다.
+- `agent-hub ui check layouts/workbench.json` and `agent-hub ui check mods/agents-board` report no problems.
+- After `agent-hub ui do layout.switch '{"name":"workbench"}'`, the layout in `agent-hub ui status` is `workbench`.

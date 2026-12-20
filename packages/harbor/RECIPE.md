@@ -1,29 +1,29 @@
-# 항구
+# Harbor
 
-![푸른빛이 도는 어두운 화면](preview.svg)
+![A dark screen with a blue tint](preview.svg)
 
-푸른빛이 도는 차분한 어두운 테마다. 앱과 터미널의 색을 함께 바꾼다.
+A calm dark theme with a blue tint. It changes the colors of both the app and the terminal.
 
-## 보이는 것
+## What you see
 
-- 바탕은 짙은 남색, 강조색은 청록이다. 터미널의 16색도 같은 결로 맞췄다.
-- 밝기는 "어두움"이다. 시스템이 밝은 모드여도 이 테마를 고르면 어둡게 보인다.
+- A deep navy background with a teal accent. The terminal's 16 colors are tuned to match.
+- Brightness is "dark". Even if your system is in light mode, choosing this theme makes the app dark.
 
-## 움직이는 방식
+## How it behaves
 
-- 꾸미기 › 테마에서 "항구"의 "쓰기"를 누르면 바로 바뀐다. 열려 있는 터미널도 함께 바뀐다.
-- "자동"을 고르면 앱의 기본 모양으로 돌아간다.
+- In Customize › Themes, click "Use" on "Harbor" and it changes right away. Open terminals change too.
+- Choose "Auto" to go back to the app's default look.
 
-## 들어 있는 것
+## What's inside
 
-- `themes/harbor.json` — 색 34가지와 터미널 색
+- `themes/harbor.json` — 34 colors and the terminal colors
 
-## 조심할 것
+## Be careful
 
-- 파일 하나뿐이고 코드는 없다.
-- 터미널에서 쓰던 색(Ghostty 설정)보다 이 테마의 터미널 색이 먼저다.
+- It is a single file with no code.
+- The theme's terminal colors take priority over the colors you used in your terminal (your Ghostty config).
 
-## 다 됐는지 보는 법
+## How to check it worked
 
-- `agent-hub ui check themes/harbor.json`이 문제없다고 한다.
-- `agent-hub ui do theme.set '{"name":"harbor"}'` 뒤에 `agent-hub ui status`의 테마가 `harbor`다.
+- `agent-hub ui check themes/harbor.json` reports no problems.
+- After `agent-hub ui do theme.set '{"name":"harbor"}'`, the theme in `agent-hub ui status` is `harbor`.

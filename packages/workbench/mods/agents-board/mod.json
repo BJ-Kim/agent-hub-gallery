@@ -1,6 +1,22 @@
 {
-  "title": "에이전트 현황",
-  "description": "모든 프로젝트의 에이전트와 지금 상태를 한 줄씩 보여 준다. 누르면 그 에이전트가 열린다.",
+  "title": "Agent board",
+  "titles": {
+    "ko": "에이전트 현황",
+    "ja": "エージェント一覧",
+    "zh": "代理状态",
+    "es": "Panel de agentes",
+    "fr": "Tableau des agents",
+    "de": "Agenten-Übersicht"
+  },
+  "description": "Lists every project's agents and what they are doing, one per line. Click one to open it.",
+  "descriptions": {
+    "ko": "모든 프로젝트의 에이전트와 지금 상태를 한 줄씩 보여 준다. 누르면 그 에이전트가 열린다.",
+    "ja": "すべてのプロジェクトのエージェントと現在の状態を1行ずつ表示します。クリックするとそのエージェントを開きます。",
+    "zh": "逐行显示所有项目的代理及其当前状态。点击即可打开该代理。",
+    "es": "Muestra los agentes de todos los proyectos y su estado actual, uno por línea. Haz clic en uno para abrirlo.",
+    "fr": "Affiche les agents de tous les projets et leur état actuel, un par ligne. Cliquez sur l'un d'eux pour l'ouvrir.",
+    "de": "Zeigt die Agenten aller Projekte und ihren aktuellen Status, einen pro Zeile. Ein Klick öffnet den Agenten."
+  },
   "version": "1.0.0",
   "author": "agent-hub",
   "place": "none"
