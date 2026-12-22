@@ -18,7 +18,7 @@
     "de": "Zeigt Branch und Anzahl geänderter Dateien des ausgewählten Projekts in der Statusleiste."
   },
   "version": "1.0.0",
-  "author": "agent-hub",
+  "author": "FordyCrew",
   "place": "status",
   "side": "right",
   "order": 0,

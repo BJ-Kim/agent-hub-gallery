@@ -18,6 +18,6 @@
     "de": "Zeigt die Agenten aller Projekte und ihren aktuellen Status, einen pro Zeile. Ein Klick öffnet den Agenten."
   },
   "version": "1.0.0",
-  "author": "agent-hub",
+  "author": "FordyCrew",
   "place": "none"
 }

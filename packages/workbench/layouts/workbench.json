@@ -17,7 +17,7 @@
     "fr": "Place à droite le tableau des agents de tous les projets, avec les détails et le terminal au centre.",
     "de": "Zeigt rechts die Agenten-Übersicht aller Projekte, in der Mitte Details und Terminal."
   },
-  "author": "agent-hub",
+  "author": "FordyCrew",
   "root": {
     "id": "root",
     "type": "column",

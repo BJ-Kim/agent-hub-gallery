@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Agent Hub Gallery</title>
-    <meta name="description" content="Layouts, mods and themes that change how Agent Hub looks. Copy one line, give it to your agent, and it gets added." />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <title>FordyCrew Gallery</title>
+    <meta name="description" content="Layouts, mods and themes that change how FordyCrew looks. Copy one line, give it to your agent, and it gets added." />
     <style>
       :root {
         color-scheme: light dark;
@@ -16,10 +17,10 @@
         --text: #231f18;
         --text-2: #5d564a;
         --text-3: #8a8274;
-        --accent: #3d5fd6;
+        --accent: #007663;
         --accent-ink: #ffffff;
-        --accent-text: #3355c7;
-        --accent-soft: rgba(61, 95, 214, 0.1);
+        --accent-text: #006650;
+        --accent-soft: rgba(0, 118, 99, 0.1);
         --warn: #8a5a00;
         --warn-soft: rgba(196, 132, 14, 0.16);
         --ok: #2f7a3c;
@@ -94,24 +95,6 @@
         font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.01em;
-      }
-
-      .mark {
-        display: inline-grid;
-        grid-template-columns: repeat(2, 7px);
-        gap: 2px;
-      }
-
-      .mark i {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent);
-      }
-
-      .mark i:nth-child(2),
-      .mark i:nth-child(3) {
-        opacity: 0.45;
       }
 
       .top-row {
@@ -594,7 +577,7 @@
   <body>
     <header class="top wrap">
       <div class="top-row">
-        <p class="eyebrow"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-i18n="eyebrow">Agent Hub Gallery</span></p>
+        <p class="eyebrow"><img width="32" height="32" src="icon.png" alt="" /><span data-i18n="eyebrow">FordyCrew Gallery</span></p>
         <label class="lang">
           <span class="lang-label" data-i18n="langLabel">Language</span>
           <select id="lang">
@@ -609,8 +592,8 @@
         </label>
       </div>
       <nav class="product-links">
-        <a id="product" href="https://bj-kim.github.io/agent-hub-releases/" data-i18n="product">Try Agent Hub →</a>
-        <a href="https://github.com/BJ-Kim/agent-hub-releases/releases/latest/download/Agent-Hub_aarch64.dmg" data-i18n="download">Download for Apple Silicon ↓</a>
+        <a id="product" href="https://crew.fordy.app/" data-i18n="product">Try FordyCrew →</a>
+        <a href="https://github.com/BJ-Kim/agent-hub-releases/releases/latest/download/FordyCrew_aarch64.dmg" data-i18n="download">Download for Apple Silicon ↓</a>
       </nav>
       <h1 data-i18n="h1">Make the screen yours.</h1>
       <p class="lede" data-i18n="lede">Layouts, mods and themes made by other people. Copy the line for one you like and give it to your agent; it reads the code and adds it for you.</p>
@@ -700,11 +683,11 @@
       const LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de'];
       const I18N = {
         en: {
-          title: 'Agent Hub Gallery',
-          metaDesc: 'Layouts, mods and themes that change how Agent Hub looks. Copy one line, give it to your agent, and it gets added.',
-          product: 'Try Agent Hub →', download: 'Download for Apple Silicon ↓',
+          title: 'FordyCrew Gallery',
+          metaDesc: 'Layouts, mods and themes that change how FordyCrew looks. Copy one line, give it to your agent, and it gets added.',
+          product: 'Try FordyCrew →', download: 'Download for Apple Silicon ↓',
           included: 'Official gallery', community: 'Community · unreviewed',
-          eyebrow: 'Agent Hub Gallery',
+          eyebrow: 'FordyCrew Gallery',
           langLabel: 'Language',
           h1: 'Make the screen yours.',
           lede: 'Layouts, mods and themes made by other people. Copy the line for one you like and give it to your agent; it reads the code and adds it for you.',
@@ -772,11 +755,11 @@
           failed: "Couldn't load the list. Try again in a moment.",
         },
         ko: {
-          title: 'Agent Hub 갤러리',
-          metaDesc: 'Agent Hub의 화면을 바꾸는 레이아웃 · mod · 테마. 한 줄을 복사해 에이전트에게 말하면 들어옵니다.',
-          product: 'Agent Hub 체험하기 →', download: 'Apple Silicon용 다운로드 ↓',
+          title: 'FordyCrew 갤러리',
+          metaDesc: 'FordyCrew의 화면을 바꾸는 레이아웃 · mod · 테마. 한 줄을 복사해 에이전트에게 말하면 들어옵니다.',
+          product: 'FordyCrew 체험하기 →', download: 'Apple Silicon용 다운로드 ↓',
           included: '공식 갤러리', community: '커뮤니티 · 미검토',
-          eyebrow: 'Agent Hub 갤러리',
+          eyebrow: 'FordyCrew 갤러리',
           langLabel: '언어',
           h1: '화면을 내 입맛대로.',
           lede: '다른 사람이 만든 레이아웃 · mod · 테마입니다. 마음에 드는 것의 한 줄을 복사해 에이전트에게 말하면, 에이전트가 읽어 보고 넣어 줍니다.',
@@ -844,11 +827,11 @@
           failed: '목록을 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.',
         },
         ja: {
-          title: 'Agent Hub ギャラリー',
-          metaDesc: 'Agent Hub の画面を変えるレイアウト・mod・テーマ。1行コピーしてエージェントに渡せば追加されます。',
-          product: 'Agent Hub を試す →', download: 'Apple Silicon 版をダウンロード ↓',
+          title: 'FordyCrew ギャラリー',
+          metaDesc: 'FordyCrew の画面を変えるレイアウト・mod・テーマ。1行コピーしてエージェントに渡せば追加されます。',
+          product: 'FordyCrew を試す →', download: 'Apple Silicon 版をダウンロード ↓',
           included: '公式ギャラリー', community: 'コミュニティ · 未審査',
-          eyebrow: 'Agent Hub ギャラリー',
+          eyebrow: 'FordyCrew ギャラリー',
           langLabel: '言語',
           h1: '画面を自分好みに。',
           lede: 'ほかの人が作ったレイアウト・mod・テーマです。気に入ったものの1行をコピーしてエージェントに渡すと、エージェントが中身を読んで追加してくれます。',
@@ -916,11 +899,11 @@
           failed: '一覧を読み込めませんでした。しばらくしてから開き直してください。',
         },
         zh: {
-          title: 'Agent Hub 作品库',
-          metaDesc: '改变 Agent Hub 界面的布局、mod 和主题。复制一行发给你的代理，即可添加。',
-          product: '体验 Agent Hub →', download: '下载 Apple Silicon 版 ↓',
+          title: 'FordyCrew 作品库',
+          metaDesc: '改变 FordyCrew 界面的布局、mod 和主题。复制一行发给你的代理，即可添加。',
+          product: '体验 FordyCrew →', download: '下载 Apple Silicon 版 ↓',
           included: '官方作品库', community: '社区 · 未审核',
-          eyebrow: 'Agent Hub 作品库',
+          eyebrow: 'FordyCrew 作品库',
           langLabel: '语言',
           h1: '界面，按你的喜好来。',
           lede: '这里是其他人制作的布局、mod 和主题。复制你喜欢的那一行发给代理，代理会先阅读代码，再帮你添加。',
@@ -988,11 +971,11 @@
           failed: '无法加载列表。请稍后再打开。',
         },
         es: {
-          title: 'Galería de Agent Hub',
-          metaDesc: 'Diseños, mods y temas que cambian el aspecto de Agent Hub. Copia una línea, dásela a tu agente y se añade.',
-          product: 'Probar Agent Hub →', download: 'Descargar para Apple Silicon ↓',
+          title: 'Galería de FordyCrew',
+          metaDesc: 'Diseños, mods y temas que cambian el aspecto de FordyCrew. Copia una línea, dásela a tu agente y se añade.',
+          product: 'Probar FordyCrew →', download: 'Descargar para Apple Silicon ↓',
           included: 'Galería oficial', community: 'Comunidad · sin revisar',
-          eyebrow: 'Galería de Agent Hub',
+          eyebrow: 'Galería de FordyCrew',
           langLabel: 'Idioma',
           h1: 'Deja la pantalla a tu gusto.',
           lede: 'Diseños, mods y temas creados por otras personas. Copia la línea del que te guste y dásela a tu agente: leerá el código y lo añadirá por ti.',
@@ -1060,11 +1043,11 @@
           failed: 'No se pudo cargar la lista. Vuelve a intentarlo en un momento.',
         },
         fr: {
-          title: 'Galerie Agent Hub',
-          metaDesc: 'Dispositions, mods et thèmes qui changent l\'apparence d\'Agent Hub. Copiez une ligne, donnez-la à votre agent, et c\'est ajouté.',
-          product: 'Essayer Agent Hub →', download: 'Télécharger pour Apple Silicon ↓',
+          title: 'Galerie FordyCrew',
+          metaDesc: 'Dispositions, mods et thèmes qui changent l\'apparence d\'FordyCrew. Copiez une ligne, donnez-la à votre agent, et c\'est ajouté.',
+          product: 'Essayer FordyCrew →', download: 'Télécharger pour Apple Silicon ↓',
           included: 'Galerie officielle', community: 'Communauté · non vérifié',
-          eyebrow: 'Galerie Agent Hub',
+          eyebrow: 'Galerie FordyCrew',
           langLabel: 'Langue',
           h1: 'Un écran à votre goût.',
           lede: 'Des dispositions, mods et thèmes créés par d\'autres. Copiez la ligne de celui qui vous plaît et donnez-la à votre agent : il lit le code et l\'ajoute pour vous.',
@@ -1132,11 +1115,11 @@
           failed: 'Impossible de charger la liste. Réessayez dans un instant.',
         },
         de: {
-          title: 'Agent Hub Galerie',
-          metaDesc: 'Layouts, Mods und Themes, die das Aussehen von Agent Hub verändern. Eine Zeile kopieren, deinem Agenten geben – fertig.',
-          product: 'Agent Hub testen →', download: 'Für Apple Silicon laden ↓',
+          title: 'FordyCrew Galerie',
+          metaDesc: 'Layouts, Mods und Themes, die das Aussehen von FordyCrew verändern. Eine Zeile kopieren, deinem Agenten geben – fertig.',
+          product: 'FordyCrew testen →', download: 'Für Apple Silicon laden ↓',
           included: 'Offizielle Galerie', community: 'Community · ungeprüft',
-          eyebrow: 'Agent Hub Galerie',
+          eyebrow: 'FordyCrew Galerie',
           langLabel: 'Sprache',
           h1: 'Dein Bildschirm, wie du ihn willst.',
           lede: 'Layouts, Mods und Themes von anderen. Kopiere die Zeile zu dem, was dir gefällt, und gib sie deinem Agenten: Er liest den Code und fügt es für dich hinzu.',
@@ -1366,7 +1349,7 @@
         const root = document.documentElement;
         root.lang = lang === 'zh' ? 'zh-Hans' : lang;
         document.title = tr('title');
-        document.getElementById('product').href = 'https://bj-kim.github.io/agent-hub-releases/' + (lang === 'ko' ? 'ko/' : '') + '#demo';
+        document.getElementById('product').href = 'https://crew.fordy.app/' + (lang === 'ko' ? 'ko/' : '') + '#demo';
         document.querySelector('meta[name="description"]').setAttribute('content', tr('metaDesc'));
         for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = tr(node.dataset.i18n);
         for (const node of document.querySelectorAll('[data-i18n-html]')) node.innerHTML = tr(node.dataset.i18nHtml);

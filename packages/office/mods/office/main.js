@@ -7,7 +7,7 @@
 // 고양이가 산다. 해가 지면 불이 낮아지고, 철마다 장식이 바뀐다.
 // 사람 위에 올리면 누구인지 보이고, 누르면 그 에이전트의 터미널이 열린다.
 //
-// herdr-office(MIT, DustyPolk)를 Agent Hub의 DOM mod로 옮겼다. 인턴(하위 에이전트), 원격 화상 회의,
+// herdr-office(MIT, DustyPolk)를 FordyCrew의 DOM mod로 옮겼다. 인턴(하위 에이전트), 원격 화상 회의,
 // 날씨(인터넷)는 뺐다.
 import * as A from './art.js';
 import * as D from './decor.js';

@@ -1,8 +1,8 @@
-# Agent Hub Gallery
+# FordyCrew Gallery
 
-[Try Agent Hub in a browser](https://bj-kim.github.io/agent-hub-releases/#demo) · [Download for Mac (Apple Silicon)](https://github.com/BJ-Kim/agent-hub-releases/releases/latest/download/Agent-Hub_aarch64.dmg) · [한국어 시작 가이드](https://bj-kim.github.io/agent-hub-releases/ko/#start)
+[Try FordyCrew in a browser](https://crew.fordy.app/#demo) · [Download for Mac (Apple Silicon)](https://github.com/BJ-Kim/agent-hub-releases/releases/latest/download/FordyCrew_aarch64.dmg) · [한국어 시작 가이드](https://crew.fordy.app/ko/#start)
 
-A place to share things that change how Agent Hub looks: **layouts** (how panes are arranged), **mods** (small features added to the screen) and **themes** (colors).
+A place to share things that change how FordyCrew looks: **layouts** (how panes are arranged), **mods** (small features added to the screen) and **themes** (colors).
 
 **Site: https://bj-kim.github.io/agent-hub-gallery/**
 
@@ -107,7 +107,7 @@ tools/publish.sh         exports this folder to the public repository
 deploy/gallery.yml       rebuilds the list automatically every day (GitHub Actions)
 ```
 
-This folder is maintained as `gallery/` in the Agent Hub repository, and only this folder goes to the public repository. The app's source and commit history are not published.
+This folder is maintained as `gallery/` in the FordyCrew repository, and only this folder goes to the public repository. The app's source and commit history are not published.
 
 ```sh
 uv run gallery/tools/build_registry.py                # build the list on this computer (packages point to builtin:)

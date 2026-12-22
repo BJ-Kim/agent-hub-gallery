@@ -48,7 +48,7 @@ export default {
         share.replaceChildren(h('p',{},t('Select two built-in roles using Codex or Claude Code to share a setup.','Codex 또는 Claude Code를 쓰는 기본 역할 두 명을 선택해 구성을 공유하세요.')));
         return;
       }
-      const base = 'https://bj-kim.github.io/agent-hub-releases/' + (hub.lang()==='ko'?'ko/':'');
+      const base = 'https://crew.fordy.app/' + (hub.lang()==='ko'?'ko/':'');
       const link = base + '?team=shop-api&config=' + picked.join('.') + '#teams';
       const input = h('textarea', { readOnly:true, rows:4, value:link, 'aria-label':t('Team link','팀 링크'), onclick:e=>e.currentTarget.select() });
       const copy = h('button',{type:'button',class:'btn',onclick:async()=>{

@@ -125,14 +125,14 @@ def translations(text: str | None) -> dict:
     return out
 
 
-def entry(*, owner, name, mods, layouts, themes, manifests, recipe, source, preview, recipe_url, main=None, stars=0, updated=None):
+def entry(*, owner, name, mods, layouts, themes, manifests, recipe, source, preview, recipe_url, main=None, stars=0, updated=None, author=None):
     title, description = recipe_summary(recipe or "")
     out = {
         "id": f"{owner}/{name}",
         "kind": kind_of(mods, layouts, themes),
         "name": name,
         "title": title or name,
-        "author": owner,
+        "author": author or owner,
         "description": description,
         "source": source,
         "stars": stars,
@@ -193,7 +193,8 @@ def local_packages(root: Path, repo: str | None, branch: str, site: Path | None,
         main = main_file(mods, layouts, themes)
         out.append(
             entry(
-                owner="agent-hub",
+                owner="agent-hub",  # Keep the IDs of installed packages stable.
+                author="FordyCrew",
                 name=folder.name,
                 mods=mods,
                 layouts=layouts,

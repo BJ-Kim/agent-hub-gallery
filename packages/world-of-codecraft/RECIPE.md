@@ -2,7 +2,7 @@
 
 ![The village of Valbrume under one big terminal](preview.png)
 
-A whole-window layout that turns Agent Hub into Valbrume, a fantasy village drawn in isometric pixel art around one big terminal. Every agent is a hero: it works at its class's building, rests by the campfire, flashes a "!" when it needs you and shows a golden "?" when a quest is done. Projects are districts, tabs are quests, and the header counts your usage like gold and wood. Click a hero to open its terminal.
+A whole-window layout that turns FordyCrew into Valbrume, a fantasy village drawn in isometric pixel art around one big terminal. Every agent is a hero: it works at its class's building, rests by the campfire, flashes a "!" when it needs you and shows a golden "?" when a quest is done. Projects are districts, tabs are quests, and the header counts your usage like gold and wood. Click a hero to open its terminal.
 
 ## What you see
 
@@ -59,8 +59,8 @@ The layout replaces the top bar and the project list. From top to bottom:
 
 The Herdr layout was rewritten from GPUI to DOM and CSS, and its art repacked. Changed or left out:
 
-- Scenes come from time, not from the agent's tool calls: the original read Claude Code hooks (commits, pushes, tests, thinking, sub-agents as familiars). Agent Hub gives a mod only working, needs you and idle, so those scenes are gone.
-- No split, zoom or close-pane buttons in the pane header, no "next waiting hero" command and no resizing from the mode switch: Agent Hub has no command for them yet. **Next** cycles through heroes by opening their terminals.
+- Scenes come from time, not from the agent's tool calls: the original read Claude Code hooks (commits, pushes, tests, thinking, sub-agents as familiars). FordyCrew gives a mod only working, needs you and idle, so those scenes are gone.
+- No split, zoom or close-pane buttons in the pane header, no "next waiting hero" command and no resizing from the mode switch: FordyCrew has no command for them yet. **Next** cycles through heroes by opening their terminals.
 - Double-clicking a building cannot recruit a hero of a given engine: only the Barracks opens a new shell.
 - Two walking directions are mirrored from the other two instead of drawn; the Jacquard 24, Jersey 15 and Cinzel Black fonts and the demo mode were dropped.
 - Shell panes appear as guards at the Barracks.

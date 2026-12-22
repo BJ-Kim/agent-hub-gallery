@@ -8,7 +8,7 @@
 //   rail      터미널 둘레의 조각 틀 한 변 (props.side: top · bottom · left · right)
 // 역할 없이 다른 자리(떠 있는 창 등)에 놓이면 지휘 칸이 붙은 마을을 그린다.
 //
-// kevinpardo/world-of-codecraft(Herdr 레이아웃, MIT)를 Agent Hub의 DOM mod로 옮겼다.
+// kevinpardo/world-of-codecraft(Herdr 레이아웃, MIT)를 FordyCrew의 DOM mod로 옮겼다.
 // 활동 훅(파일을 읽어 장면을 고르던 것)은 없다: 일하는 동안의 장면은 시간으로 고른다.
 import { ART } from './art-data.js';
 import { useH, addFonts, tooltips, el, piece } from './kit.js';

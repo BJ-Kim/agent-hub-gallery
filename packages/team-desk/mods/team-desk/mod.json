@@ -4,6 +4,6 @@
   "description": "Open a teammate, see who needs you and build a share link for two roles without names or project data.",
   "descriptions": { "ko": "선택한 프로젝트의 팀원과 상태를 확인하고 팀원을 열거나, 이름과 프로젝트 정보 없이 두 명의 역할과 엔진을 링크로 나눕니다." },
   "version": "1.0.0",
-  "author": "agent-hub",
+  "author": "FordyCrew",
   "place": "right"
 }

@@ -15,4 +15,4 @@ The panel reads the current project's agents and their activity in memory. It do
 
 ## Credits
 
-Original Agent Hub robot portraits. Included under the gallery's MIT license.
+Original FordyCrew robot portraits. Included under the gallery's MIT license.
